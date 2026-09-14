@@ -1,0 +1,246 @@
+.ycs-wrap .ycs-header {
+	margin-bottom: 18px;
+}
+
+.ycs-wrap .ycs-subtitle {
+	margin-top: -6px;
+	color: #646970;
+	font-size: 14px;
+}
+
+/* Tabs */
+.ycs-tabs {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 2px;
+	border-bottom: 1px solid #c3c4c7;
+	margin-bottom: 20px;
+	max-width: 1280px;
+}
+
+.ycs-tab {
+	appearance: none;
+	border: 1px solid transparent;
+	border-bottom: none;
+	border-radius: 4px 4px 0 0;
+	background: transparent;
+	padding: 10px 16px;
+	margin-bottom: -1px;
+	cursor: pointer;
+	font-size: 14px;
+	font-weight: 500;
+	color: #50575e;
+}
+
+.ycs-tab:hover {
+	background: #f0f0f1;
+	color: #2271b1;
+}
+
+.ycs-tab.is-active {
+	background: #fff;
+	border-color: #c3c4c7;
+	color: #1d2327;
+	font-weight: 600;
+}
+
+.ycs-tab-panel {
+	display: none;
+}
+
+.ycs-tab-panel.is-active {
+	display: block;
+}
+
+/* Card */
+.ycs-card {
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 8px;
+	padding: 0 20px 16px;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+	max-width: 960px;
+}
+
+.ycs-card__head {
+	border-bottom: 1px solid #f0f0f1;
+	margin: 0 -20px 14px;
+	padding: 16px 20px;
+}
+
+.ycs-card__head h2 {
+	margin: 0 0 4px;
+	font-size: 15px;
+}
+
+.ycs-card__head .description {
+	margin: 0;
+}
+
+.ycs-fields {
+	padding: 4px 0 8px;
+}
+
+.ycs-field {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 24px;
+	padding: 14px 0;
+	border-bottom: 1px solid #f0f0f1;
+}
+
+.ycs-field:last-child {
+	border-bottom: none;
+}
+
+.ycs-field__label {
+	font-size: 14px;
+	color: #1d2327;
+}
+
+.ycs-field__control {
+	flex: 0 0 auto;
+}
+
+.ycs-field--full {
+	display: block;
+}
+
+.ycs-field--full .ycs-field__control {
+	margin-top: 10px;
+}
+
+.ycs-field--full .ycs-field__control .large-text {
+	width: 100%;
+}
+
+/* Sub-toggles greyed out while their master switch is off. */
+.ycs-field--disabled {
+	opacity: 0.5;
+	pointer-events: none;
+	user-select: none;
+}
+
+/* Toggle switch */
+.ycs-switch {
+	position: relative;
+	display: inline-block;
+	width: 40px;
+	height: 22px;
+	flex: 0 0 auto;
+}
+
+.ycs-switch input {
+	opacity: 0;
+	width: 0;
+	height: 0;
+}
+
+.ycs-switch__slider {
+	position: absolute;
+	cursor: pointer;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	background: #c3c4c7;
+	border-radius: 22px;
+	transition: background-color 0.2s;
+}
+
+.ycs-switch__slider::before {
+	content: "";
+	position: absolute;
+	height: 16px;
+	width: 16px;
+	left: 3px;
+	top: 3px;
+	background: #fff;
+	border-radius: 50%;
+	transition: transform 0.2s;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.ycs-switch input:checked + .ycs-switch__slider {
+	background: #2271b1;
+}
+
+.ycs-switch input:checked + .ycs-switch__slider::before {
+	transform: translateX(18px);
+}
+
+.ycs-switch input:focus + .ycs-switch__slider {
+	box-shadow: 0 0 0 2px rgba(34, 113, 177, 0.4);
+}
+
+/* Tooltip */
+.ycs-badge {
+	display: inline-block;
+	margin-left: 6px;
+	padding: 1px 6px;
+	border-radius: 3px;
+	background: #7b1fa2;
+	color: #fff;
+	font-size: 9px;
+	font-weight: 600;
+	letter-spacing: 0.8px;
+	line-height: 1.6;
+	text-transform: uppercase;
+	vertical-align: 1px;
+}
+
+.ycs-tip {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 15px;
+	height: 15px;
+	border-radius: 50%;
+	background: #c3c4c7;
+	color: #fff;
+	font-size: 11px;
+	font-weight: 700;
+	line-height: 1;
+	cursor: help;
+	position: relative;
+	margin-left: 6px;
+	vertical-align: 1px;
+}
+
+.ycs-tip:hover,
+.ycs-tip:focus {
+	background: #2271b1;
+	outline: none;
+}
+
+.ycs-tip:hover::after,
+.ycs-tip:focus::after {
+	content: attr(data-tip);
+	position: absolute;
+	left: 0;
+	bottom: calc(100% + 8px);
+	width: 260px;
+	padding: 8px 10px;
+	background: #1d2327;
+	color: #fff;
+	border-radius: 6px;
+	font-size: 12px;
+	font-weight: 400;
+	line-height: 1.45;
+	text-align: left;
+	white-space: normal;
+	z-index: 100;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.ycs-tip:hover::before,
+.ycs-tip:focus::before {
+	content: "";
+	position: absolute;
+	left: 6px;
+	bottom: calc(100% + 2px);
+	border: 6px solid transparent;
+	border-top-color: #1d2327;
+	z-index: 100;
+}
