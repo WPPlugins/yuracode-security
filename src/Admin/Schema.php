@@ -13,7 +13,7 @@ class Schema {
 			),
 			'yuracode-security_hardening_api' => array(
 				'title' => __('APIs & External Requests', 'yuracode-security'),
-				'desc' => __('Restrict the REST API, application passwords, and AI prompts.', 'yuracode-security'),
+				'desc' => __('Disable application passwords and AI prompts.', 'yuracode-security'),
 			),
 			'yuracode-security_hardening_frontend' => array(
 				'title' => __('Front-end & Head Cleanup', 'yuracode-security'),

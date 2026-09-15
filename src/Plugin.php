@@ -6,6 +6,7 @@ use YuraCodeSecurity\Admin\SettingsPage;
 use YuraCodeSecurity\Core\Comments;
 use YuraCodeSecurity\Core\DisableAiPrompts;
 use YuraCodeSecurity\Core\DisableAppPasswords;
+use YuraCodeSecurity\Core\DisableFileEdit;
 use YuraCodeSecurity\Core\DisableSelfPing;
 use YuraCodeSecurity\Core\DisableXmlRpc;
 use YuraCodeSecurity\Core\Emojis;
@@ -13,7 +14,6 @@ use YuraCodeSecurity\Core\Firewall;
 use YuraCodeSecurity\Core\GenericLoginErrors;
 use YuraCodeSecurity\Core\HideVersion;
 use YuraCodeSecurity\Core\LoginProtection;
-use YuraCodeSecurity\Core\RestrictRest;
 use YuraCodeSecurity\Firewall\HtaccessManager;
 use YuraCodeSecurity\Helper\Ip;
 
@@ -34,8 +34,8 @@ class Plugin {
 			DisableXmlRpc::class,
 			HideVersion::class,
 			GenericLoginErrors::class,
+			DisableFileEdit::class,
 			Comments::class,
-			RestrictRest::class,
 			DisableAppPasswords::class,
 			DisableAiPrompts::class,
 			Emojis::class,

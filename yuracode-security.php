@@ -3,7 +3,7 @@
  * Plugin Name:       YuraCode Security
  * Plugin URI:        https://security.yuraco.de/wordpress/
  * Description:       Lightweight hardening, brute-force login protection, and an Apache .htaccess firewall (8G ruleset) for WordPress.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Author:            YuraCode
  * License:           GPL-2.0-or-later
  * Text Domain:       yuracode-security

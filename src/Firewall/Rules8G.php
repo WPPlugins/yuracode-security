@@ -12,7 +12,7 @@ class Rules8G {
 		'REQUEST METHOD' => 'request_method',
 	);
 
-	public static function block(array $settings) {
+	public static function block(array $settings, $host = null) {
 		$file = YURACODESECURITY_DIR . 'rules/8G-Firewall.txt';
 
 		if (!is_file($file)) {
@@ -30,6 +30,12 @@ class Rules8G {
 		if (!isset($sections['CORE'])) {
 			return '';
 		}
+
+		if (null === $host) {
+			$host = isset($_SERVER['HTTP_HOST']) ? $_SERVER['HTTP_HOST'] : '';
+		}
+
+		$localhost = self::is_localhost($host);
 
 		$firewall = $settings['firewall'];
 
@@ -49,9 +55,26 @@ class Rules8G {
 			}
 
 			$out[] = '# 8G:[' . $section . ']';
+			$loopback_skipped = false;
+
+			// The upstream ruleset flags "localhost" / "127.0.0.1" in query
+			// strings and request URIs as attack payloads. On a loopback host
+			// those strings appear legitimately (e.g. WordPress' own
+			// redirect_to), so skip the two loopback conditions there.
 			foreach ($sections[$section] as $line) {
+				if ($localhost && self::is_loopback_rule($line)) {
+					$loopback_skipped = true;
+
+					continue;
+				}
+
 				$out[] = $line;
 			}
+
+			if ($loopback_skipped) {
+				$out[] = '# 8G loopback rules skipped (localhost development detected)';
+			}
+
 			$out[] = '';
 		}
 
@@ -172,5 +195,36 @@ class Rules8G {
 		}
 
 		return $sections;
+	}
+
+	public static function is_localhost($host) {
+		$host = strtolower(trim((string) $host));
+
+		// Host header injection guard: a bare path means no real host.
+		if ('' === $host || str_contains($host, '/')) {
+			return false;
+		}
+
+		// Strip an explicit port: [::1]:8080 -> ::1, localhost:8080 ->
+		// localhost. Bare IPv6 (::1) has no port and stays untouched.
+		$m = array();
+		if (1 === preg_match('/^\[([^\]]+)\](?::\d+)?$/', $host, $m)) {
+			$host = $m[1];
+		}
+
+		$m = array();
+		if (1 === preg_match('/^([^:]+):\d+$/', $host, $m)) {
+			$host = $m[1];
+		}
+
+		if ('localhost' === $host || str_ends_with($host, '.localhost')) {
+			return true;
+		}
+
+		return 1 === preg_match('/^(127(\.|:)|::1)/', $host);
+	}
+
+	private static function is_loopback_rule($line) {
+		return 1 === preg_match('/localhost|127/i', $line);
 	}
 }
