@@ -32,7 +32,7 @@ class Rules8G {
 		}
 
 		if (null === $host) {
-			$host = isset($_SERVER['HTTP_HOST']) ? $_SERVER['HTTP_HOST'] : '';
+			$host = self::site_host();
 		}
 
 		$localhost = self::is_localhost($host);
@@ -195,6 +195,22 @@ class Rules8G {
 		}
 
 		return $sections;
+	}
+
+	/**
+	 * The host WordPress is served on. Prefer the configured `home` host: it is
+	 * deterministic and cannot be influenced by a spoofed Host header, so the
+	 * rules generated from WP-CLI or cron still detect a localhost install.
+	 * Fall back to the request host only when `home` has no usable host.
+	 */
+	public static function site_host() {
+		$parsed = wp_parse_url((string) get_option('home'), PHP_URL_HOST);
+
+		if (is_string($parsed) && '' !== $parsed) {
+			return $parsed;
+		}
+
+		return isset($_SERVER['HTTP_HOST']) ? sanitize_text_field(wp_unslash((string) $_SERVER['HTTP_HOST'])) : '';
 	}
 
 	public static function is_localhost($host) {

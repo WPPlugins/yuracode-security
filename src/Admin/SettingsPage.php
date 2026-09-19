@@ -62,8 +62,7 @@ class SettingsPage {
 		?>
 		<label class="ycs-switch">
 			<input type="checkbox" id="<?php echo esc_attr($id); ?>" name="<?php echo
-				esc_attr($name)
-			; ?>" value="1" <?php checked(!empty($value)); ?> />
+				esc_attr($name); ?>" value="1" <?php checked(!empty($value)); ?> />
 			<span class="ycs-switch__slider"></span>
 		</label>
 		<?php
@@ -76,8 +75,7 @@ class SettingsPage {
 		$min = isset($args['min']) ? (int) $args['min'] : 1;
 		?>
 		<input type="number" id="<?php echo esc_attr($id); ?>" name="<?php echo esc_attr($name); ?>" value="<?php echo
-			esc_attr($value)
-		; ?>" min="<?php echo esc_attr((string) $min); ?>" step="1" class="small-text" />
+			esc_attr($value); ?>" min="<?php echo esc_attr((string) $min); ?>" step="1" class="small-text" />
 		<?php
 	}
 
@@ -87,8 +85,7 @@ class SettingsPage {
 		$id = isset($args['id']) ? $args['id'] : '';
 		?>
 		<textarea id="<?php echo esc_attr($id); ?>" name="<?php echo
-			esc_attr($name)
-		; ?>" rows="6" class="large-text code"><?php echo esc_textarea($value); ?></textarea>
+			esc_attr($name); ?>" rows="6" class="large-text code"><?php echo esc_textarea($value); ?></textarea>
 		<p class="description"><?php esc_html_e(
 			'One regex fragment per line, matched against the request URI.',
 			'yuracode-security',

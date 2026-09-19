@@ -14,6 +14,7 @@ use YuraCodeSecurity\Core\Firewall;
 use YuraCodeSecurity\Core\GenericLoginErrors;
 use YuraCodeSecurity\Core\HideVersion;
 use YuraCodeSecurity\Core\LoginProtection;
+use YuraCodeSecurity\Core\SecurityHeaders;
 use YuraCodeSecurity\Firewall\HtaccessManager;
 use YuraCodeSecurity\Helper\Ip;
 
@@ -40,6 +41,7 @@ class Plugin {
 			DisableAiPrompts::class,
 			Emojis::class,
 			DisableSelfPing::class,
+			SecurityHeaders::class,
 			LoginProtection::class,
 			Firewall::class,
 		);
