@@ -244,3 +244,25 @@
 	border-top-color: #1d2327;
 	z-index: 100;
 }
+
+/* Auto-update banner */
+.ycs-wrap .ycs-auto-update {
+	margin: 5px 0 18px;
+}
+
+.ycs-wrap .ycs-auto-update form {
+	margin: 0;
+}
+
+.ycs-wrap .ycs-auto-update form p {
+	margin: 4px 0 2px;
+}
+
+.ycs-wrap .ycs-auto-update .button-link {
+	margin-left: 18px;
+	text-decoration: none;
+}
+
+.ycs-wrap .ycs-auto-update .button-link:hover {
+	text-decoration: underline;
+}

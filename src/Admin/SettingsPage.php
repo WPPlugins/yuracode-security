@@ -16,6 +16,7 @@ class SettingsPage {
 		add_action('update_option_' . Plugin::OPTION, array(HtaccessManager::class, 'apply_settings'), 10, 2);
 		add_action('admin_notices', array(self::class, 'htaccess_notice'));
 		add_action('admin_notices', array(self::class, 'htaccess_server_notice'));
+		add_action('admin_post_' . AutoUpdate::HANDLE, array(AutoUpdate::class, 'handle'));
 	}
 
 	public static function add_menu() {
@@ -195,6 +196,8 @@ class SettingsPage {
 					'yuracode-security',
 				); ?></p>
 			</div>
+
+			<?php AutoUpdate::render(); ?>
 
 			<div class="ycs-tabs" role="tablist">
 				<?php self::render_schema_tab_buttons($active_tab); ?>
