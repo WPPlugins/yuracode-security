@@ -3,6 +3,7 @@
 namespace YuraCodeSecurity;
 
 use YuraCodeSecurity\Admin\SettingsPage;
+use YuraCodeSecurity\Core\AutoUpdateAll;
 use YuraCodeSecurity\Core\Comments;
 use YuraCodeSecurity\Core\DisableAiPrompts;
 use YuraCodeSecurity\Core\DisableAppPasswords;
@@ -14,7 +15,9 @@ use YuraCodeSecurity\Core\Firewall;
 use YuraCodeSecurity\Core\GenericLoginErrors;
 use YuraCodeSecurity\Core\HideVersion;
 use YuraCodeSecurity\Core\LoginProtection;
+use YuraCodeSecurity\Core\RestrictBatch;
 use YuraCodeSecurity\Core\SecurityHeaders;
+use YuraCodeSecurity\Core\TemplateGuard;
 use YuraCodeSecurity\Firewall\HtaccessManager;
 use YuraCodeSecurity\Helper\Ip;
 
@@ -36,9 +39,12 @@ class Plugin {
 			HideVersion::class,
 			GenericLoginErrors::class,
 			DisableFileEdit::class,
+			AutoUpdateAll::class,
+			TemplateGuard::class,
 			Comments::class,
 			DisableAppPasswords::class,
 			DisableAiPrompts::class,
+			RestrictBatch::class,
 			Emojis::class,
 			DisableSelfPing::class,
 			SecurityHeaders::class,

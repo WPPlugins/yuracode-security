@@ -2,6 +2,8 @@
 
 namespace YuraCodeSecurity\Admin;
 
+use YuraCodeSecurity\Core\AutoUpdateAll;
+
 /**
  * "Enable auto-updates" banner for the settings screen.
  *
@@ -46,6 +48,10 @@ class AutoUpdate {
 	}
 
 	public static function should_show() {
+		if (AutoUpdateAll::is_on()) {
+			return false;
+		}
+
 		return self::can_enable() && !self::is_enabled() && !self::is_dismissed();
 	}
 
@@ -96,7 +102,7 @@ class AutoUpdate {
 	 * Render the banner on the plugin's settings screen.
 	 */
 	public static function render() {
-		if (self::is_enabled() || self::is_dismissed()) {
+		if (AutoUpdateAll::is_on() || self::is_enabled() || self::is_dismissed()) {
 			return;
 		}
 

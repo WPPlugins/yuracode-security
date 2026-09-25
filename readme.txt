@@ -4,7 +4,7 @@ Tags: security, firewall, login, spam, malware
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.0.3
+Stable tag: 1.0.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -85,6 +85,11 @@ The built-in firewall ruleset is the excellent [8G Firewall](https://perishablep
 3. The firewall: malicious traffic is blocked before it reaches your site.
 
 == Changelog ==
+
+= 1.0.4 =
+* New: Validates template paths so a page cannot load a template from outside your theme.
+* New: Restricts the REST batch API to users who can edit content.
+* New: Adds an option to keep every plugin and theme on its latest version automatically.
 
 = 1.0.3 =
 * New: A dismissible prompt on the settings screen to enable automatic plugin updates.
