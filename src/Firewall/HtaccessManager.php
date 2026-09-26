@@ -176,7 +176,7 @@ class HtaccessManager {
 		self::remove_marked($path);
 	}
 
-	private static function path() {
+	public static function path() {
 		return untrailingslashit(ABSPATH) . '/.htaccess';
 	}
 

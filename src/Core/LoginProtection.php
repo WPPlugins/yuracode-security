@@ -108,6 +108,7 @@ class LoginProtection {
 				array(
 					'path' => 'login.max_attempts',
 					'min' => 1,
+					'depends_on' => 'login.limit_attempts',
 					'tip' => __(
 						'How many failed logins are allowed before the IP is locked out. Default 5.',
 						'yuracode-security',
@@ -122,6 +123,7 @@ class LoginProtection {
 				array(
 					'path' => 'login.lockout_minutes',
 					'min' => 1,
+					'depends_on' => 'login.limit_attempts',
 					'tip' => __(
 						'How long a locked IP must wait before trying again, in minutes. Default 15.',
 						'yuracode-security',

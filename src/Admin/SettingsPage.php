@@ -3,6 +3,7 @@
 namespace YuraCodeSecurity\Admin;
 
 use YuraCodeSecurity\Firewall\HtaccessManager;
+use YuraCodeSecurity\Firewall\RewriteCheck;
 use YuraCodeSecurity\Plugin;
 
 class SettingsPage {
@@ -16,6 +17,7 @@ class SettingsPage {
 		add_action('update_option_' . Plugin::OPTION, array(HtaccessManager::class, 'apply_settings'), 10, 2);
 		add_action('admin_notices', array(self::class, 'htaccess_notice'));
 		add_action('admin_notices', array(self::class, 'htaccess_server_notice'));
+		add_action('admin_notices', array(self::class, 'rewrite_block_notice'));
 		add_action('admin_post_' . AutoUpdate::HANDLE, array(AutoUpdate::class, 'handle'));
 	}
 
@@ -56,44 +58,6 @@ class SettingsPage {
 		)));
 	}
 
-	public static function checkbox_field($args) {
-		$value = self::get_path(Plugin::settings(), $args['path']);
-		$name = Plugin::OPTION . self::name_path($args['path']);
-		$id = isset($args['id']) ? $args['id'] : '';
-		?>
-		<label class="ycs-switch">
-			<input type="checkbox" id="<?php echo esc_attr($id); ?>" name="<?php echo
-				esc_attr($name); ?>" value="1" <?php checked(!empty($value)); ?> />
-			<span class="ycs-switch__slider"></span>
-		</label>
-		<?php
-	}
-
-	public static function number_field($args) {
-		$value = self::get_path(Plugin::settings(), $args['path']);
-		$name = Plugin::OPTION . self::name_path($args['path']);
-		$id = isset($args['id']) ? $args['id'] : '';
-		$min = isset($args['min']) ? (int) $args['min'] : 1;
-		?>
-		<input type="number" id="<?php echo esc_attr($id); ?>" name="<?php echo esc_attr($name); ?>" value="<?php echo
-			esc_attr($value); ?>" min="<?php echo esc_attr((string) $min); ?>" step="1" class="small-text" />
-		<?php
-	}
-
-	public static function textarea_field($args) {
-		$value = self::get_path(Plugin::settings(), $args['path']);
-		$name = Plugin::OPTION . self::name_path($args['path']);
-		$id = isset($args['id']) ? $args['id'] : '';
-		?>
-		<textarea id="<?php echo esc_attr($id); ?>" name="<?php echo
-			esc_attr($name); ?>" rows="6" class="large-text code"><?php echo esc_textarea($value); ?></textarea>
-		<p class="description"><?php esc_html_e(
-			'One regex fragment per line, matched against the request URI.',
-			'yuracode-security',
-		); ?></p>
-		<?php
-	}
-
 	public static function sanitize($input) {
 		$defaults = Plugin::defaults();
 		$input = is_array($input) ? $input : array();
@@ -114,6 +78,8 @@ class SettingsPage {
 				$value = isset($input[$group][$name]) ? (int) $input[$group][$name] : $default;
 
 				$out[$group][$name] = max($min, $value);
+			} elseif ('text' === $type) {
+				$out[$group][$name] = isset($input[$group][$name]) ? sanitize_text_field($input[$group][$name]) : '';
 			} else {
 				$out[$group][$name] = isset($input[$group][$name])
 					? sanitize_textarea_field($input[$group][$name])
@@ -165,6 +131,32 @@ class SettingsPage {
 		<div class="notice notice-warning is-dismissible">
 			<p><?php esc_html_e(
 				'YuraCode Security: this server does not honor .htaccess files (nginx, IIS, and others), so the firewall rules are skipped. The hardening and login-protection features still work.',
+				'yuracode-security',
+			); ?></p>
+		</div>
+		<?php
+	}
+
+	/**
+	 * Warn when core's rewrite block is missing from .htaccess.
+	 *
+	 * Our firewall owns no core rules, but it shares the file, and a
+	 * hand-edited .htaccess can drop the WordPress block. Without it every
+	 * extensionless route (a hidden login URL, /wp-json/) 404s at Apache
+	 * before WordPress loads, which looks like a plugin conflict.
+	 */
+	public static function rewrite_block_notice() {
+		if (!self::on_settings_page() || !current_user_can('manage_options')) {
+			return;
+		}
+
+		if (!RewriteCheck::wordpress_block_missing()) {
+			return;
+		}
+		?>
+		<div class="notice notice-warning is-dismissible">
+			<p><?php esc_html_e(
+				'The WordPress rewrite rules are missing from your .htaccess, so custom routes such as a hidden login URL or /wp-json/ return a 404. Open Settings > Permalinks and save changes to restore them.',
 				'yuracode-security',
 			); ?></p>
 		</div>
@@ -270,7 +262,7 @@ class SettingsPage {
 						<?php endif; ?>
 					</div>
 					<div class="ycs-fields">
-						<?php self::render_fields($id); ?>
+						<?php FieldRenderer::render_fields($id); ?>
 					</div>
 				</div>
 			</div>
@@ -319,63 +311,5 @@ class SettingsPage {
 		}
 
 		return 'settings_page_' . self::PAGE === $screen->id;
-	}
-
-	private static function render_fields($section_id) {
-		foreach (Schema::fields() as $field) {
-			if ($field[0] !== $section_id) {
-				continue;
-			}
-
-			self::render_field($field);
-		}
-	}
-
-	private static function render_field($field) {
-		list($section, $key, $label, $type, $args) = $field;
-
-		$id = $section . '_' . $key;
-		$tip = isset($args['tip']) ? $args['tip'] : '';
-		$full = 'textarea' === $type;
-
-		// @mago-expect lint:no-unescaped-output
-		echo '<div class="ycs-field' . ($full ? ' ycs-field--full' : '') . '">';
-
-		echo '<div class="ycs-field__label">';
-		echo '<label for="' . esc_attr($id) . '">' . esc_html($label) . '</label>';
-		if (!empty($args['pro'])) {
-			echo ' <span class="ycs-badge">PRO</span>';
-		}
-		if ('' !== $tip) {
-			echo ' <span class="ycs-tip" data-tip="' . esc_attr($tip) . '">?</span>';
-		}
-		echo '</div>';
-
-		echo '<div class="ycs-field__control">';
-		$args['id'] = $id;
-		call_user_func(array(self::class, $type . '_field'), $args);
-		echo '</div>';
-
-		echo '</div>';
-	}
-
-	private static function name_path($path) {
-		$parts = explode('.', $path);
-
-		return '[' . implode('][', $parts) . ']';
-	}
-
-	private static function get_path($array, $path) {
-		$cursor = $array;
-
-		foreach (explode('.', $path) as $part) {
-			if (!is_array($cursor) || !array_key_exists($part, $cursor)) {
-				return null;
-			}
-
-			$cursor = $cursor[$part];
-		}
-
-		return $cursor;
 	}
 }

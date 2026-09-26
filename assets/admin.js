@@ -32,12 +32,11 @@
 	});
 
 	// Keep the address bar linkable to the active tab, so the current tab
-	// survives reloads and can be shared directly.
+	// survives reloads and can be shared directly. The form's _wp_http_referer
+	// is refreshed too: options.php redirects back to that referer after a
+	// save, so leaving it stale bounces the user to the tab WordPress rendered
+	// instead of the one they are on.
 	function syncTabUrl(target) {
-		if (!window.history.replaceState) {
-			return;
-		}
-
 		var url = new URL(window.location.href);
 
 		if (target) {
@@ -46,7 +45,15 @@
 			url.searchParams.delete('ycs_tab');
 		}
 
-		window.history.replaceState(null, '', url.toString());
+		var referer = document.querySelector('#ycs-settings-form input[name="_wp_http_referer"]');
+
+		if (referer) {
+			referer.value = url.toString();
+		}
+
+		if (window.history.replaceState) {
+			window.history.replaceState(null, '', url.toString());
+		}
 	}
 
 	// Reconcile on load: after running the integrity check the page reloads
@@ -80,4 +87,23 @@
 		firewallMaster.addEventListener('change', syncFirewallToggles);
 		syncFirewallToggles();
 	}
+
+	// A field can declare data-depends-on="<control id>" to grey out while
+	// that master toggle is off. Values are preserved (the server keeps the
+	// value), so re-enabling the master restores the previous setting. This
+	// is the generic form of the firewall block above.
+	document.querySelectorAll('.ycs-field[data-depends-on]').forEach(function (field) {
+		var master = document.getElementById(field.getAttribute('data-depends-on'));
+
+		if (!master) {
+			return;
+		}
+
+		function sync() {
+			field.classList.toggle('ycs-field--disabled', !master.checked);
+		}
+
+		master.addEventListener('change', sync);
+		sync();
+	});
 })();

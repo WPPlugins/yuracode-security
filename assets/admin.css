@@ -220,7 +220,8 @@
 	position: absolute;
 	left: 0;
 	bottom: calc(100% + 8px);
-	width: 260px;
+	width: max-content;
+	max-width: min(420px, 90vw);
 	padding: 8px 10px;
 	background: #1d2327;
 	color: #fff;
@@ -230,6 +231,7 @@
 	line-height: 1.45;
 	text-align: left;
 	white-space: normal;
+	overflow-wrap: anywhere;
 	z-index: 100;
 	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
 }
