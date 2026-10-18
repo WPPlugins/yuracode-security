@@ -18,8 +18,9 @@ class FieldRenderer {
 		$id = isset($args['id']) ? $args['id'] : '';
 		?>
 		<label class="ycs-switch">
-			<input type="checkbox" id="<?php echo esc_attr($id); ?>" name="<?php echo
-				esc_attr($name); ?>" value="1" <?php checked(!empty($value)); ?> <?php disabled(!empty($args['disabled'])); ?> />
+			<input type="checkbox" id="<?php echo esc_attr($id); ?>" name="<?php echo esc_attr(
+				$name,
+			); ?>" value="1" <?php checked(!empty($value)); ?> <?php disabled(!empty($args['disabled'])); ?> />
 			<span class="ycs-switch__slider"></span>
 		</label>
 		<?php
@@ -36,9 +37,11 @@ class FieldRenderer {
 		// here contains "yuracode") from flagging this as a one-time-code
 		// field. The visible width comes from WP's .small-text, not `size`.
 		?>
-		<input type="number" autocomplete="off" size="1" id="<?php echo esc_attr($id); ?>" name="<?php echo
-			esc_attr($name); ?>" value="<?php echo esc_attr($value); ?>" min="<?php echo
-				esc_attr((string) $min); ?>" step="1" class="small-text" <?php disabled(!empty($args['disabled'])); ?> />
+		<input type="number" autocomplete="off" size="1" id="<?php echo esc_attr($id); ?>" name="<?php echo esc_attr(
+			$name,
+		); ?>" value="<?php echo esc_attr($value); ?>" min="<?php echo esc_attr(
+			(string) $min,
+		); ?>" step="1" class="small-text" <?php disabled(!empty($args['disabled'])); ?> />
 		<?php
 	}
 
@@ -53,11 +56,13 @@ class FieldRenderer {
 		// on number_field(): any value above a TOTP code length makes
 		// KeePassXC skip the field.
 		?>
-		<input type="text" autocomplete="off" maxlength="<?php echo esc_attr((string) $maxlength); ?>" id="<?php echo
-			esc_attr($id); ?>" name="<?php
+		<input type="text" autocomplete="off" maxlength="<?php echo esc_attr(
+			(string) $maxlength,
+		); ?>" id="<?php echo esc_attr($id); ?>" name="<?php
 
-			echo esc_attr($name); ?>" value="<?php echo esc_attr($value); ?>" placeholder="<?php echo
-				esc_attr($placeholder); ?>" class="regular-text code" <?php disabled(!empty($args['disabled'])); ?> />
+		echo esc_attr($name); ?>" value="<?php echo esc_attr($value); ?>" placeholder="<?php echo esc_attr(
+			$placeholder,
+		); ?>" class="regular-text code" <?php disabled(!empty($args['disabled'])); ?> />
 		<?php
 	}
 
@@ -66,9 +71,11 @@ class FieldRenderer {
 		$name = Plugin::OPTION . self::name_path($args['path']);
 		$id = isset($args['id']) ? $args['id'] : '';
 		?>
-		<textarea id="<?php echo esc_attr($id); ?>" name="<?php echo
-			esc_attr($name); ?>" rows="6" class="large-text code" <?php disabled(!empty($args['disabled'])); ?>><?php echo
-				esc_textarea($value); ?></textarea>
+		<textarea id="<?php echo esc_attr($id); ?>" name="<?php echo esc_attr(
+			$name,
+		); ?>" rows="6" class="large-text code" <?php disabled(!empty($args['disabled'])); ?>><?php echo esc_textarea(
+			$value,
+		); ?></textarea>
 		<p class="description"><?php esc_html_e(
 			'One regex fragment per line, matched against the request URI.',
 			'yuracode-security',

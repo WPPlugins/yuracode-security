@@ -4,7 +4,7 @@ Tags: security, firewall, login, spam, malware
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.0.5
+Stable tag: 1.0.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -31,7 +31,7 @@ We protect your site in three simple ways: **Closing Security Loopholes**, **Sto
 = 3. Filtering Bad Traffic (Firewall) =
 Think of this as a bouncer at the door of your website. It checks every visitor before your site even loads and kicks out the troublemakers.
 * **Blocks malicious visitors:** Recognizes known attack patterns and blocks them immediately.
-* **Protects your private files:** Ensures sensitive files (like your site's database settings or backups) can't be downloaded by strangers.
+* **Protects your private files:** Ensures sensitive files (like your site's database settings, backups, log files, and the WordPress version files) can't be downloaded by strangers.
 * **Stops malicious uploads:** If an attacker manages to upload a file, this prevents the file from actually running any harmful code on your server.
 
 == Installation ==
@@ -68,7 +68,7 @@ Everything goes right back to normal. The firewall's rules are safely removed fr
 * Hides the WordPress core and asset version strings, and returns generic login error messages.
 * Sends conservative response headers on the front end: `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, and `X-Frame-Options: SAMEORIGIN`. Each is only sent when nothing else has already set it.
 * Login protection throttles an IP address after too many failed attempts.
-* The firewall uses the 8G ruleset by Perishable Press, written to `.htaccess` and the uploads folder, to block malicious query strings, request URIs, user agents, and referrers. It also protects `wp-config.php` and blocks PHP execution in `/uploads`.
+* The firewall uses the 8G ruleset by Perishable Press, written to `.htaccess` and the uploads folder, to block malicious query strings, request URIs, user agents, and referrers. It also protects `wp-config.php`, denies public access to backup, dump, and log files (`.bak`, `.old`, `.tmp`, `.swp`, `.save`, `.backup`, `.ini`, `.sql`, `.log`) as well as `readme.html` and `license.txt`, and blocks PHP execution in `/uploads`.
 
 == Privacy ==
 
@@ -85,6 +85,9 @@ The built-in firewall ruleset is the excellent [8G Firewall](https://perishablep
 3. The firewall: malicious traffic is blocked before it reaches your site.
 
 == Changelog ==
+
+= 1.0.6 =
+* Multisite networks: the main site now drives the shared firewall, and direct access to readme.html, license.txt and licencia.txt is blocked.
 
 = 1.0.5 =
 * Improved the settings screen: dependent options grey out with their switch, saving keeps the current tab, and a warning appears when the WordPress permalink rules are missing.

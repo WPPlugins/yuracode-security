@@ -143,7 +143,14 @@ class Rules8G {
 			$out[] = "\tRequire all denied";
 			$out[] = '</Files>';
 			$out[] = '';
-			$out[] = '<FilesMatch "^(wp-config\\.php|php\\.ini|error_log|.*\\.(sql|log)(\\.(tar|gz|7z|rar|bz2|zip))?)$">';
+			// readme.html / license.txt / licencia.txt leak the WordPress
+			// version to anyone who fetches them; .htaccess and .htpasswd are
+			// already denied by Apache's own <FilesMatch "^\.ht">.
+			$out[] = '<FilesMatch "^(wp-config\\.php|php\\.ini|error_log|readme\\.html|license\\.txt|licencia\\.txt|.*\\.(sql|log)(\\.(tar|gz|7z|rar|bz2|zip))?)$">';
+			$out[] = "\tRequire all denied";
+			$out[] = '</FilesMatch>';
+			$out[] = '';
+			$out[] = '<FilesMatch "\.(bak|old|tmp|swp|save|backup|ini)$">';
 			$out[] = "\tRequire all denied";
 			$out[] = '</FilesMatch>';
 			$out[] = '';

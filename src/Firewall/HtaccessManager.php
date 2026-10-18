@@ -4,7 +4,9 @@ namespace YuraCodeSecurity\Firewall;
 
 use YuraCodeSecurity\Plugin;
 
-// @mago-ignore lint:use-wp-functions
+// One class owns the whole .htaccess lifecycle (guard, compare, write,
+// backup, uploads, cleanup); splitting it would scatter one file's concerns.
+// @mago-ignore lint:use-wp-functions, cyclomatic-complexity
 class HtaccessManager {
 	const MARKER_START = '# BEGIN YuraCode Security';
 	const MARKER_END = '# END YuraCode Security';
@@ -12,6 +14,12 @@ class HtaccessManager {
 	const SERVER_TRANSIENT = 'yuracode-security_htaccess_unsupported';
 
 	public static function apply_settings($old = null, $new = null) {
+		// On multisite the root .htaccess is one file shared by the whole
+		// network: only the main site's settings may write it.
+		if (!self::current_site_manages_file()) {
+			return;
+		}
+
 		if (!self::should_apply($old, $new)) {
 			return;
 		}
@@ -42,9 +50,9 @@ class HtaccessManager {
 		self::write($block);
 
 		if (!empty($firewall['protect_uploads'])) {
-			self::write_uploads();
+			self::apply_uploads_to_all_sites(true);
 		} else {
-			self::remove_uploads();
+			self::apply_uploads_to_all_sites(false);
 		}
 	}
 
@@ -131,6 +139,10 @@ class HtaccessManager {
 	}
 
 	public static function remove() {
+		if (!self::current_site_manages_file()) {
+			return;
+		}
+
 		$path = self::path();
 
 		if (is_file($path)) {
@@ -151,7 +163,7 @@ class HtaccessManager {
 			}
 		}
 
-		self::remove_uploads();
+		self::apply_uploads_to_all_sites(false);
 	}
 
 	public static function write_uploads() {
@@ -176,8 +188,50 @@ class HtaccessManager {
 		self::remove_marked($path);
 	}
 
+	/**
+	 * Apply or drop the uploads guard on every site of the network.
+	 *
+	 * Each site has its own uploads directory (uploads/sites/<id> on
+	 * multisite), but the toggle lives in the main site's firewall settings,
+	 * so one save fans out to all sites. Called only from the managing
+	 * (main) site's context.
+	 *
+	 * @param bool $protect Whether to write (true) or remove (false) the guard.
+	 */
+	private static function apply_uploads_to_all_sites($protect) {
+		$apply = $protect ? 'write_uploads' : 'remove_uploads';
+
+		self::{$apply}();
+
+		if (!is_multisite()) {
+			return;
+		}
+
+		foreach ((array) get_sites(array('fields' => 'ids', 'number' => 0)) as $site_id) {
+			if (is_main_site((int) $site_id)) {
+				continue;
+			}
+
+			switch_to_blog((int) $site_id);
+			self::{$apply}();
+			restore_current_blog();
+		}
+	}
+
 	public static function path() {
 		return untrailingslashit(ABSPATH) . '/.htaccess';
+	}
+
+	/**
+	 * Whether the current site is the one whose settings drive the shared files.
+	 *
+	 * On a multisite network the root .htaccess is a single file shared by
+	 * every site, so only the main site's settings may write it; subsites
+	 * show the firewall read-only and never write. Single-site installs
+	 * always manage their own file.
+	 */
+	public static function current_site_manages_file() {
+		return !is_multisite() || is_main_site();
 	}
 
 	private static function uploads_path() {

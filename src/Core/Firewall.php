@@ -126,7 +126,7 @@ class Firewall {
 				array(
 					'path' => 'firewall.protect_config',
 					'tip' => __(
-						'Denies direct access to wp-config.php, php.ini, error_log, and .sql / .log backups. On by default.',
+						'Denies direct access to wp-config.php and error_log, to database dumps and logs (.sql, .log and their archives), to backup and temp files (.bak, .old, .tmp, .swp, .save, .backup, .ini), and to readme.html / license.txt, which leak your WordPress version. On by default.',
 						'yuracode-security',
 					),
 				),
