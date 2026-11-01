@@ -4,7 +4,7 @@ Tags: security, firewall, login, spam, malware
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.0.6
+Stable tag: 1.0.7
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -85,6 +85,14 @@ The built-in firewall ruleset is the excellent [8G Firewall](https://perishablep
 3. The firewall: malicious traffic is blocked before it reaches your site.
 
 == Changelog ==
+
+= 1.0.7 =
+* Hidden files and folders such as .git, .env and .svn are no longer reachable.
+* Rotated logs such as debug.log.1 are blocked too.
+* An optional setting blocks backup archives outside the uploads folder.
+* Malformed Chrome and Googlebot user agents and injection probes are blocked.
+* An optional setting blocks command-line download tools.
+* Fixed the firewall rewrite base on subdirectory installs.
 
 = 1.0.6 =
 * Multisite networks: the main site now drives the shared firewall, and direct access to readme.html, license.txt and licencia.txt is blocked.

@@ -18,10 +18,12 @@ class Firewall {
 				'query_string' => 1,
 				'request_uri' => 1,
 				'user_agent' => 1,
+				'block_cli_tools' => 0,
 				'referrer' => 1,
 				'cookie' => 1,
 				'request_method' => 1,
 				'protect_config' => 1,
+				'block_archives' => 0,
 				'block_includes' => 1,
 				'protect_uploads' => 1,
 			),
@@ -77,7 +79,20 @@ class Firewall {
 				array(
 					'path' => 'firewall.user_agent',
 					'tip' => __(
-						'Blocks requests from known bad bots, scrapers, and attack tools. On by default.',
+						'Blocks requests from known bad bots and scrapers, and requests that pretend to be Chrome or Googlebot with a malformed user agent. On by default.',
+						'yuracode-security',
+					),
+				),
+			),
+			array(
+				'yuracode-security_firewall_8g',
+				'block_cli_tools',
+				__('Block command-line tools', 'yuracode-security'),
+				'checkbox',
+				array(
+					'path' => 'firewall.block_cli_tools',
+					'tip' => __(
+						'Blocks requests from python-requests, python-urllib, wget, and git. Off by default: some webhooks, backup tools, and uptime monitors use these user agents to reach your site, so enable this only if you do not rely on such integrations.',
 						'yuracode-security',
 					),
 				),
@@ -126,7 +141,20 @@ class Firewall {
 				array(
 					'path' => 'firewall.protect_config',
 					'tip' => __(
-						'Denies direct access to wp-config.php and error_log, to database dumps and logs (.sql, .log and their archives), to backup and temp files (.bak, .old, .tmp, .swp, .save, .backup, .ini), and to readme.html / license.txt, which leak your WordPress version. On by default.',
+						'Denies direct access to wp-config.php, hidden files and folders (.git, .env, .svn and similar; .well-known stays reachable), error_log and rotated logs, database dumps and logs (.sql, .log and their archives), backup and temp files (.bak, .old, .tmp, .swp, .save, .backup, .ini), and readme.html / license.txt, which leak your WordPress version. On by default.',
+						'yuracode-security',
+					),
+				),
+			),
+			array(
+				'yuracode-security_firewall_hardening',
+				'block_archives',
+				__('Block backup archives', 'yuracode-security'),
+				'checkbox',
+				array(
+					'path' => 'firewall.block_archives',
+					'tip' => __(
+						'Denies direct downloads of backup and archive files (.wpress, .zip, .tar.gz, .tgz, .7z, .rar, .sql) anywhere except wp-content/uploads, which stays reachable so store downloads and import plugins keep working. Off by default: some plugins keep demo or import archives in wp-content and link to them directly.',
 						'yuracode-security',
 					),
 				),
