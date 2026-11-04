@@ -141,7 +141,7 @@ class Firewall {
 				array(
 					'path' => 'firewall.protect_config',
 					'tip' => __(
-						'Denies direct access to wp-config.php, hidden files and folders (.git, .env, .svn and similar; .well-known stays reachable), error_log and rotated logs, database dumps and logs (.sql, .log and their archives), backup and temp files (.bak, .old, .tmp, .swp, .save, .backup, .ini), and readme.html / license.txt, which leak your WordPress version. On by default.',
+						'Denies direct access to wp-config.php (including suffixed copies), hidden files and folders (.git, .env, .svn and similar; .well-known stays reachable), error_log and rotated logs, database dumps and logs (.sql, .log and their archives), backup, patch and temp files (.bak, .old, .orig, .rej, .tmp, .swp, .swo, .save, .backup, .ini, and files ending in ~), readme.html / license.txt, and readme / changelog files, Markdown files (.md), translation catalogs (.po, .pot, .mo) and developer metadata (composer.json, package.json, lock files) inside plugin, must-use plugin and theme folders, which leak your WordPress, plugin, or theme version. On by default.',
 						'yuracode-security',
 					),
 				),

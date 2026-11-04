@@ -158,7 +158,10 @@ class Rules8G {
 			$out[] = "\tRedirectMatch 404 /\\.(?!well-known/)";
 			$out[] = '</IfModule>';
 			$out[] = '';
-			$out[] = '<Files wp-config.php>';
+			// The wildcard also catches developer copies such as
+			// wp-config.php.bak, wp-config.php.txt or wp-config.php~,
+			// which would otherwise leak the database credentials.
+			$out[] = '<Files "wp-config.php*">';
 			$out[] = "\tRequire all denied";
 			$out[] = '</Files>';
 			$out[] = '';
@@ -169,9 +172,25 @@ class Rules8G {
 			$out[] = "\tRequire all denied";
 			$out[] = '</FilesMatch>';
 			$out[] = '';
-			$out[] = '<FilesMatch "\.(bak|old|tmp|swp|save|backup|ini)$">';
+			// Patch leftovers (.orig, .rej), vim swap files (.swp, .swo) and
+			// any editor backup ending in ~ can all contain source or
+			// credentials; none of them is ever a public asset.
+			$out[] = '<FilesMatch "\.(bak|old|orig|rej|save|backup|ini|swo|swp|tmp)$|~$">';
 			$out[] = "\tRequire all denied";
 			$out[] = '</FilesMatch>';
+			$out[] = '';
+			// Extension metadata (readme / changelog docs in any common
+			// documentation extension, Markdown docs, translation catalogs,
+			// and developer metadata such as composer.json and lock files)
+			// embeds versions and internal notes. Scoped to plugin,
+			// must-use plugin and theme folders so the site's own files and
+			// core or uploads catalogs stay reachable.
+			$out[] = '<IfModule mod_rewrite.c>';
+			$out[] = "\tRewriteRule ^wp-content/(plugins|mu-plugins|themes)/.+/(readme|changelog)(\\.(txt|html?|md|rst|markdown))?$ - [F,L,NC]";
+			$out[] = "\tRewriteRule ^wp-content/(plugins|mu-plugins|themes)/.+\\.md$ - [F,L,NC]";
+			$out[] = "\tRewriteRule ^wp-content/(plugins|mu-plugins|themes)/.+\\.(po|pot|mo)$ - [F,L,NC]";
+			$out[] = "\tRewriteRule ^wp-content/(plugins|mu-plugins|themes)/.+(?:composer\\.(?:json|lock)|package(?:-lock)?\\.json|yarn\\.lock|phpunit\\.xml(?:\\.dist)?)$ - [F,L,NC]";
+			$out[] = '</IfModule>';
 			$out[] = '';
 		}
 

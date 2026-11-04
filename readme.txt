@@ -4,7 +4,7 @@ Tags: security, firewall, login, spam, malware
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.0.7
+Stable tag: 1.0.8
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -31,7 +31,7 @@ We protect your site in three simple ways: **Closing Security Loopholes**, **Sto
 = 3. Filtering Bad Traffic (Firewall) =
 Think of this as a bouncer at the door of your website. It checks every visitor before your site even loads and kicks out the troublemakers.
 * **Blocks malicious visitors:** Recognizes known attack patterns and blocks them immediately.
-* **Protects your private files:** Ensures sensitive files (like your site's database settings, backups, log files, and the WordPress version files) can't be downloaded by strangers.
+* **Protects your private files:** Ensures sensitive files (like your site's database settings, backups, log files, and files that reveal your software versions) can't be downloaded by strangers.
 * **Stops malicious uploads:** If an attacker manages to upload a file, this prevents the file from actually running any harmful code on your server.
 
 == Installation ==
@@ -68,7 +68,7 @@ Everything goes right back to normal. The firewall's rules are safely removed fr
 * Hides the WordPress core and asset version strings, and returns generic login error messages.
 * Sends conservative response headers on the front end: `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, and `X-Frame-Options: SAMEORIGIN`. Each is only sent when nothing else has already set it.
 * Login protection throttles an IP address after too many failed attempts.
-* The firewall uses the 8G ruleset by Perishable Press, written to `.htaccess` and the uploads folder, to block malicious query strings, request URIs, user agents, and referrers. It also protects `wp-config.php`, denies public access to backup, dump, and log files (`.bak`, `.old`, `.tmp`, `.swp`, `.save`, `.backup`, `.ini`, `.sql`, `.log`) as well as `readme.html` and `license.txt`, and blocks PHP execution in `/uploads`.
+* The firewall uses the 8G ruleset by Perishable Press, written to `.htaccess` and the uploads folder, to block malicious query strings, request URIs, user agents, and referrers. It also protects `wp-config.php`, denies public access to backup, dump, and log files (`.bak`, `.old`, `.orig`, `.rej`, `.tmp`, `.swp`, `.swo`, `.save`, `.backup`, `.ini`, `.sql`, `.log`) as well as `readme.html` and `license.txt`, and blocks direct access to readme and changelog files, Markdown files (`.md`), translation catalogs (`.po`, `.pot`, `.mo`), and developer metadata (`composer.json`, `package.json`, lock files) inside plugin and theme folders, and PHP execution in `/uploads`.
 
 == Privacy ==
 
@@ -85,6 +85,14 @@ The built-in firewall ruleset is the excellent [8G Firewall](https://perishablep
 3. The firewall: malicious traffic is blocked before it reaches your site.
 
 == Changelog ==
+
+= 1.0.8 =
+* Fix: Sites using a block theme no longer get a blank front page. The template guard now accepts WordPress's block template canvas, and falls back to it when the active theme has no index.php.
+* Fix: The template guard now rejects phar://, data: and php:// stream wrapper paths, and no longer rejects normal Windows drive paths.
+* Improved: The firewall now hides plugin and theme metadata from direct downloads. readme.txt, changelog.txt and their common variants, Markdown files, .po/.pot/.mo translation catalogs, and developer files such as composer.json, package.json and lock files are denied inside plugin, must-use plugin and theme folders. Site-root readme files and files in uploads stay reachable.
+* Improved: Copies of wp-config.php with a suffix (.bak, .txt, .orig, ~), and patch or editor leftovers (.orig, .rej, .swo, files ending in ~) are now blocked.
+* Improved: The uploads guard also covers .pht, .phtm, .phps and multi-digit PHP extensions.
+* Improved: .htaccess writes are read back and restored to the previous content when a write fails. An unreadable file or a broken YuraCode block marker is left untouched instead of being rewritten, and writing the same block twice no longer duplicates it.
 
 = 1.0.7 =
 * Hidden files and folders such as .git, .env and .svn are no longer reachable.

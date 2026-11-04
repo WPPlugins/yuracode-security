@@ -129,6 +129,25 @@ class TemplateGuard {
 	}
 
 	/**
+	 * Whether a template path uses a stream wrapper or URL scheme.
+	 *
+	 * realpath() returns false for wrappers, so without this check they would
+	 * pass the non-existent-path branch and reach the include unchanged. A
+	 * Windows drive path (C:/...) is a normal absolute path, not a wrapper;
+	 * core's validate_file() cannot be used here because it rejects every
+	 * absolute Windows path for its colon.
+	 */
+	private static function has_unsafe_scheme(string $path): bool {
+		$path = wp_normalize_path($path);
+
+		if (1 !== preg_match('#^[a-z][a-z0-9+.-]*:#i', $path)) {
+			return false;
+		}
+
+		return 1 !== preg_match('#^[a-z]:/#i', $path);
+	}
+
+	/**
 	 * Whether a resolved template path stays inside an allowed root.
 	 *
 	 * @param mixed $path Resolved template path.
@@ -138,8 +157,9 @@ class TemplateGuard {
 			return true;
 		}
 
-		// The traversal bearers: `..` (and core's Windows `.. ` form), `://`
-		// (remote include), drive paths, null bytes.
+		// The traversal bearers: `..` (and core's Windows `.. ` form), null
+		// bytes, and stream wrappers. A Windows drive path is an absolute
+		// file path, not a wrapper.
 		if (str_contains($path, "\0")) {
 			return false;
 		}
@@ -148,7 +168,7 @@ class TemplateGuard {
 			return false;
 		}
 
-		if (0 !== validate_file($path)) {
+		if (self::has_unsafe_scheme($path)) {
 			return false;
 		}
 
@@ -160,6 +180,15 @@ class TemplateGuard {
 		}
 
 		$real = wp_normalize_path($real);
+
+		// A block theme is rendered through core's template canvas. That is a
+		// fixed core file, not a request-controlled path, so it is always
+		// allowed even though it lives outside the theme and plugin roots.
+		$canvas = realpath(ABSPATH . WPINC . '/template-canvas.php');
+
+		if (false !== $canvas && wp_normalize_path($canvas) === $real) {
+			return true;
+		}
 
 		foreach (self::allowed_roots() as $root) {
 			if (self::path_is_within($real, $root)) {
@@ -184,6 +213,13 @@ class TemplateGuard {
 
 		if (is_readable($template)) {
 			return $template;
+		}
+
+		// Block themes ship no index.php; core renders them through the canvas.
+		$canvas = ABSPATH . WPINC . '/template-canvas.php';
+
+		if (is_readable($canvas)) {
+			return $canvas;
 		}
 
 		return $stylesheet;

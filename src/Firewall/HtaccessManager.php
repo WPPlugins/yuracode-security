@@ -98,21 +98,27 @@ class HtaccessManager {
 
 	public static function write($block) {
 		$path = self::path();
+		$previous = self::read_existing($path);
 
-		$existing = '';
-		if (is_file($path)) {
-			$existing = file_get_contents($path);
-			if (false === $existing) {
-				$existing = '';
-			}
+		// An unreadable file may still be valid for Apache; never replace what
+		// we could not read, or every other rule in it would be lost.
+		if (false === $previous) {
+			self::mark_write_error();
+
+			return;
 		}
 
-		if ('' !== trim($existing)) {
+		if (null !== $previous && self::has_dangling_marker($previous)) {
+			self::mark_write_error();
+
+			return;
+		}
+
+		if (null !== $previous && '' !== trim($previous)) {
 			self::make_backup($path);
 		}
 
-		$content = self::strip_block($existing);
-		$content = trim($content);
+		$content = trim(self::strip_block(null === $previous ? '' : $previous));
 		$block = trim($block);
 
 		if ('' === $content) {
@@ -127,14 +133,8 @@ class HtaccessManager {
 			}
 		}
 
-		$result = self::write_atomic($path, $new);
-
-		if (false === $result) {
-			set_transient(
-				self::ERROR_TRANSIENT,
-				__('YuraCode Security could not write to the .htaccess file.', 'yuracode-security'),
-				60,
-			);
+		if (!self::write_verified($path, $new, $previous)) {
+			self::mark_write_error();
 		}
 	}
 
@@ -144,21 +144,18 @@ class HtaccessManager {
 		}
 
 		$path = self::path();
+		$previous = self::read_existing($path);
 
-		if (is_file($path)) {
-			$existing = file_get_contents($path);
+		if (null !== $previous && false !== $previous) {
+			$content = self::strip_block($previous);
 
-			if (false !== $existing) {
-				$content = self::strip_block($existing);
+			if (trim($content) !== trim($previous)) {
+				self::make_backup($path);
 
-				if (trim($content) !== trim($existing)) {
-					self::make_backup($path);
-
-					if ('' === trim($content)) {
-						wp_delete_file($path);
-					} else {
-						self::write_atomic($path, trim($content) . "\n");
-					}
+				if ('' === trim($content)) {
+					wp_delete_file($path);
+				} elseif (!self::write_verified($path, trim($content) . "\n", $previous)) {
+					self::mark_write_error();
 				}
 			}
 		}
@@ -173,7 +170,11 @@ class HtaccessManager {
 			return;
 		}
 
-		$block = "# BEGIN YuraCode Security\n<FilesMatch \"\\.(?i:php[0-9]?|phtml|phar)$\">\n\tRequire all denied\n</FilesMatch>\n# END YuraCode Security";
+		// Deny the whole PHP handler family in uploads, including handler
+		// names some hosts map (phtml/phtm/pht/phar/phps) and multi-digit
+		// versions. This is a local <FilesMatch>, so it survives PATH_INFO,
+		// letter case, and child .htaccess rewrite rules.
+		$block = "# BEGIN YuraCode Security\n<FilesMatch \"\\.(?i:php[0-9]*|phtml|phtm|pht|phar|phps)$\">\n\tRequire all denied\n</FilesMatch>\n# END YuraCode Security";
 
 		self::write_marked($path, $block);
 	}
@@ -245,21 +246,25 @@ class HtaccessManager {
 	}
 
 	private static function write_marked($path, $block) {
-		$existing = '';
+		$previous = self::read_existing($path);
 
-		if (is_file($path)) {
-			$existing = file_get_contents($path);
+		if (false === $previous) {
+			self::mark_write_error();
 
-			if (false === $existing) {
-				$existing = '';
-			}
+			return;
 		}
 
-		if ('' !== trim($existing)) {
+		if (null !== $previous && self::has_dangling_marker($previous)) {
+			self::mark_write_error();
+
+			return;
+		}
+
+		if (null !== $previous && '' !== trim($previous)) {
 			self::make_backup($path);
 		}
 
-		$content = self::strip_block(trim($existing));
+		$content = trim(self::strip_block(null === $previous ? '' : $previous));
 
 		if ('' === $content) {
 			$new = trim($block) . "\n";
@@ -267,23 +272,21 @@ class HtaccessManager {
 			$new = trim($block) . "\n\n" . $content;
 		}
 
-		self::write_atomic($path, $new);
+		if (!self::write_verified($path, $new, $previous)) {
+			self::mark_write_error();
+		}
 	}
 
 	private static function remove_marked($path) {
-		if (!is_file($path)) {
+		$previous = self::read_existing($path);
+
+		if (null === $previous || false === $previous) {
 			return;
 		}
 
-		$existing = file_get_contents($path);
+		$content = self::strip_block($previous);
 
-		if (false === $existing) {
-			return;
-		}
-
-		$content = self::strip_block($existing);
-
-		if (trim($content) === trim($existing)) {
+		if (trim($content) === trim($previous)) {
 			return;
 		}
 
@@ -295,13 +298,45 @@ class HtaccessManager {
 			return;
 		}
 
-		self::write_atomic($path, trim($content) . "\n");
+		if (!self::write_verified($path, trim($content) . "\n", $previous)) {
+			self::mark_write_error();
+		}
 	}
 
 	private static function strip_block($content) {
 		$pattern = '/# BEGIN YuraCode Security.*?# END YuraCode Security\s*/s';
 
 		return preg_replace($pattern, '', $content);
+	}
+
+	/**
+	 * Whether the managed block markers are incomplete, duplicated, or out of
+	 * order.
+	 *
+	 * A half-written or hand-edited block is no longer something strip_block()
+	 * can identify reliably. Rewriting around it would add a second block and
+	 * leave the broken one live, so the writer refuses instead of guessing.
+	 */
+	private static function has_dangling_marker($content) {
+		$starts = substr_count($content, self::MARKER_START);
+		$ends = substr_count($content, self::MARKER_END);
+
+		if (0 === $starts && 0 === $ends) {
+			return false;
+		}
+
+		if (1 !== $starts || 1 !== $ends) {
+			return true;
+		}
+
+		$start = strpos($content, self::MARKER_START);
+		$end = strpos($content, self::MARKER_END);
+
+		if (false === $start || false === $end) {
+			return true;
+		}
+
+		return $start > $end;
 	}
 
 	private static function backup_dir() {
@@ -379,6 +414,65 @@ class HtaccessManager {
 		}
 
 		return true;
+	}
+
+	/**
+	 * Read a file the writer may modify.
+	 *
+	 * @return string|null|false Null when it does not exist, false when it
+	 *                          exists but cannot be read.
+	 */
+	private static function read_existing($path) {
+		if (!is_file($path)) {
+			return null;
+		}
+
+		$content = @file_get_contents($path);
+
+		return false === $content ? false : $content;
+	}
+
+	/**
+	 * Write, read back, and restore the previous bytes if either step fails.
+	 *
+	 * A byte comparison cannot prove Apache parses the result, but it catches
+	 * a failed or partial write, and restoring keeps a half-written file from
+	 * staying live (a broken .htaccess can 500 the whole site).
+	 */
+	private static function write_verified($path, $content, $previous) {
+		if (!self::write_atomic($path, $content)) {
+			self::restore_previous($path, $previous);
+
+			return false;
+		}
+
+		$written = file_get_contents($path);
+
+		if ($written === $content) {
+			return true;
+		}
+
+		self::restore_previous($path, $previous);
+
+		return false;
+	}
+
+	private static function restore_previous($path, $previous) {
+		if (null === $previous) {
+			wp_delete_file($path);
+
+			return;
+		}
+
+		self::write_atomic($path, $previous);
+	}
+
+	private static function mark_write_error() {
+		set_transient(
+			self::ERROR_TRANSIENT,
+			__('YuraCode Security could not write to the .htaccess file.', 'yuracode-security'),
+			60,
+		);
 	}
 
 	public static function cleanup_backups() {
