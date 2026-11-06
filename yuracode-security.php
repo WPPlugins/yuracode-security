@@ -1,10 +1,11 @@
 <?php
 /**
  * Plugin Name:       Bollwerk
- * Plugin URI:        https://security.yuraco.de/wordpress/
+ * Plugin URI:        https://bollwerk.yuraco.de/
  * Description:       Lightweight hardening, brute-force login protection, and an Apache .htaccess firewall (8G ruleset) for WordPress.
- * Version:           1.0.9
+ * Version:           1.0.10
  * Author:            YuraCode
+ * Author URI:        https://bollwerk.yuraco.de/
  * License:           GPL-2.0-or-later
  * Text Domain:       yuracode-security
  * Requires at least: 6.0
@@ -15,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'YURACODESECURITY_VERSION', '1.0.9' );
+define( 'YURACODESECURITY_VERSION', '1.0.10' );
 define( 'YURACODESECURITY_FILE', __FILE__ );
 define( 'YURACODESECURITY_DIR', plugin_dir_path( __FILE__ ) );
 define( 'YURACODESECURITY_URL', plugin_dir_url( __FILE__ ) );
