@@ -27,8 +27,8 @@ class SettingsPage {
 
 	public static function add_menu() {
 		add_options_page(
-			__('YuraCode Security', 'yuracode-security'),
-			__('YuraCode Security', 'yuracode-security'),
+			__('Bollwerk', 'yuracode-security'),
+			__('Bollwerk', 'yuracode-security'),
 			'manage_options',
 			self::PAGE,
 			array(self::class, 'render'),
@@ -115,7 +115,7 @@ class SettingsPage {
 		?>
 		<div class="notice notice-error is-dismissible">
 			<p><?php esc_html_e(
-				'YuraCode Security could not write to the .htaccess file. Check the file permissions of the WordPress root directory.',
+				'Bollwerk could not write to the .htaccess file. Check the file permissions of the WordPress root directory.',
 				'yuracode-security',
 			); ?></p>
 		</div>
@@ -142,7 +142,7 @@ class SettingsPage {
 		?>
 		<div class="notice notice-warning is-dismissible">
 			<p><?php esc_html_e(
-				'YuraCode Security: this server does not honor .htaccess files (nginx, IIS, and others), so the firewall rules are skipped. The hardening and login-protection features still work.',
+				'Bollwerk: this server does not honor .htaccess files (nginx, IIS, and others), so the firewall rules are skipped. The hardening and login-protection features still work.',
 				'yuracode-security',
 			); ?></p>
 		</div>
@@ -198,7 +198,7 @@ class SettingsPage {
 		?>
 		<div class="wrap ycs-wrap">
 			<div class="ycs-header">
-				<h1><?php esc_html_e('YuraCode Security', 'yuracode-security'); ?></h1>
+				<h1><?php esc_html_e('Bollwerk', 'yuracode-security'); ?></h1>
 				<p class="ycs-subtitle"><?php esc_html_e(
 					'Harden WordPress, protect the login form, and deploy the 8G firewall, all from one place.',
 					'yuracode-security',
@@ -284,7 +284,7 @@ class SettingsPage {
 							echo
 								'<p class="description">'
 									. esc_html__(
-										'The firewall rules live in the one .htaccess file in the WordPress root that every site on this network shares, so they are configured on the main site. Open Settings > YuraCode Security there. The hardening and login-protection settings on this page apply to this site only.',
+										'The firewall rules live in the one .htaccess file in the WordPress root that every site on this network shares, so they are configured on the main site. Open Settings > Bollwerk there. The hardening and login-protection settings on this page apply to this site only.',
 										'yuracode-security',
 									)
 									. '</p>';

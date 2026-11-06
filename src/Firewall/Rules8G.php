@@ -41,7 +41,7 @@ class Rules8G {
 
 		$out = array();
 		$out[] = '# BEGIN YuraCode Security';
-		$out[] = '# 8G Firewall v1.5 (Perishable Press) - managed by YuraCode Security';
+		$out[] = '# 8G Firewall v1.5 (Perishable Press) - managed by Bollwerk';
 		$out[] = '';
 
 		foreach ($sections['CORE'] as $line) {

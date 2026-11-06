@@ -8,7 +8,7 @@ use YuraCodeSecurity\Core\AutoUpdateAll;
  * "Enable auto-updates" banner for the settings screen.
  *
  * WordPress plugin auto-updates are opt-in (off by default). This nudges the
- * administrator to add YuraCode Security to the `auto_update_plugins` option,
+ * administrator to add Bollwerk to the `auto_update_plugins` option,
  * so the plugin keeps receiving security fixes without manual updates. The
  * choice is recorded in its own option, not the settings option, whose
  * sanitizer only persists schema keys.
@@ -109,11 +109,11 @@ class AutoUpdate {
 		$can_enable = self::can_enable();
 		$message = $can_enable
 			? __(
-				'Do you want YuraCode Security to update itself automatically, so it always runs the latest security fixes?',
+				'Do you want Bollwerk to update itself automatically, so it always runs the latest security fixes?',
 				'yuracode-security',
 			)
 			: __(
-				'Automatic updates are disabled on this site, so YuraCode Security cannot enable them. Ask your host or developer to keep the plugin updated.',
+				'Automatic updates are disabled on this site, so Bollwerk cannot enable them. Ask your host or developer to keep the plugin updated.',
 				'yuracode-security',
 			);
 		?>

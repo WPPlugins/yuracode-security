@@ -1,10 +1,10 @@
-=== YuraCode Security ===
+=== Bollwerk - Firewall & Hardening ===
 Contributors: yuracode
 Tags: security, firewall, login, spam, malware
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.0.8
+Stable tag: 1.0.9
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,7 +12,7 @@ Protects your WordPress site automatically. No setup needed. Stops password gues
 
 == Description ==
 
-YuraCode Security helps keep your WordPress site safe from the moment you activate it. There's nothing to set up. Every protection is already on with safe, recommended settings. You can review or change anything on the Settings → YuraCode Security screen.
+Bollwerk helps keep your WordPress site safe from the moment you activate it. There's nothing to set up. Every protection is already on with safe, recommended settings. You can review or change anything on the Settings → Bollwerk screen.
 
 We protect your site in three simple ways: **Closing Security Loopholes**, **Stopping Password Guessers**, and **Filtering Bad Traffic**.
 
@@ -26,7 +26,7 @@ We protect your site in three simple ways: **Closing Security Loopholes**, **Sto
 * **Optional spam protection:** Turn off comments entirely to stop comment spam bots (off by default).
 
 = 2. Stopping Password Guessers =
-* **Blocks "Brute Force" attacks:** Attackers use automated bots to guess thousands of passwords a second. YuraCode watches your login form and instantly locks out anyone who guesses wrong too many times (default: 5 failed attempts locks them out for 15 minutes).
+* **Blocks "Brute Force" attacks:** Attackers use automated bots to guess thousands of passwords a second. Bollwerk watches your login form and instantly locks out anyone who guesses wrong too many times (default: 5 failed attempts locks them out for 15 minutes).
 
 = 3. Filtering Bad Traffic (Firewall) =
 Think of this as a bouncer at the door of your website. It checks every visitor before your site even loads and kicks out the troublemakers.
@@ -36,25 +36,25 @@ Think of this as a bouncer at the door of your website. It checks every visitor 
 
 == Installation ==
 
-1. Install and activate YuraCode Security from your site's **Plugins** screen.
+1. Install and activate Bollwerk from your site's **Plugins** screen.
 2. Done! Your site is instantly protected.
-3. (Optional) If you ever need to change a setting, you can review them on the **Settings → YuraCode Security** screen.
+3. (Optional) If you ever need to change a setting, you can review them on the **Settings → Bollwerk** screen.
 
 == FAQ ==
 
 = Do I need to configure anything? =
 
-No. Every protection is already turned on with safe, recommended settings. You can review or adjust them at any time under **Settings → YuraCode Security**.
+No. Every protection is already turned on with safe, recommended settings. You can review or adjust them at any time under **Settings → Bollwerk**.
 
-= Does YuraCode Security work on any hosting? =
+= Does Bollwerk work on any hosting? =
 
 Yes! The core protections (closing loopholes and stopping password guessers) work on every hosting setup. The firewall feature requires an Apache or LiteSpeed server (which most shared hosting uses). If your site runs on nginx or IIS, the plugin detects that and skips the firewall, with a notice explaining why.
 
-= Does YuraCode Security speed up my site? =
+= Does Bollwerk speed up my site? =
 
 It is not a caching or optimization plugin, but it does trim a little: emojis and self-pinging add background code to every page, and we remove it. The effect is modest; the main benefit is security.
 
-= Does YuraCode Security send my data anywhere? =
+= Does Bollwerk send my data anywhere? =
 
 Never. The plugin runs 100% on your server, makes no external calls, and collects zero data. Your privacy is fully protected.
 
@@ -72,7 +72,7 @@ Everything goes right back to normal. The firewall's rules are safely removed fr
 
 == Privacy ==
 
-YuraCode Security makes no external requests and collects zero user data. It runs entirely on your server. The only files it writes are its own local settings and the firewall rules it manages (with an automatic backup of your original file kept in the uploads folder).
+Bollwerk makes no external requests and collects zero user data. It runs entirely on your server. The only files it writes are its own local settings and the firewall rules it manages (with an automatic backup of your original file kept in the uploads folder).
 
 == Credits ==
 
@@ -86,13 +86,19 @@ The built-in firewall ruleset is the excellent [8G Firewall](https://perishablep
 
 == Changelog ==
 
+= 1.0.9 =
+* Renamed the plugin to Bollwerk.
+* New Bollwerk icon, banner, and screenshots.
+* Updated the readme and admin branding.
+* Existing settings and firewall blocks are preserved.
+
 = 1.0.8 =
 * Fix: Sites using a block theme no longer get a blank front page. The template guard now accepts WordPress's block template canvas, and falls back to it when the active theme has no index.php.
 * Fix: The template guard now rejects phar://, data: and php:// stream wrapper paths, and no longer rejects normal Windows drive paths.
 * Improved: The firewall now hides plugin and theme metadata from direct downloads. readme.txt, changelog.txt and their common variants, Markdown files, .po/.pot/.mo translation catalogs, and developer files such as composer.json, package.json and lock files are denied inside plugin, must-use plugin and theme folders. Site-root readme files and files in uploads stay reachable.
 * Improved: Copies of wp-config.php with a suffix (.bak, .txt, .orig, ~), and patch or editor leftovers (.orig, .rej, .swo, files ending in ~) are now blocked.
 * Improved: The uploads guard also covers .pht, .phtm, .phps and multi-digit PHP extensions.
-* Improved: .htaccess writes are read back and restored to the previous content when a write fails. An unreadable file or a broken YuraCode block marker is left untouched instead of being rewritten, and writing the same block twice no longer duplicates it.
+* Improved: .htaccess writes are read back and restored to the previous content when a write fails. An unreadable file or a broken firewall block marker is left untouched instead of being rewritten, and writing the same block twice no longer duplicates it.
 
 = 1.0.7 =
 * Hidden files and folders such as .git, .env and .svn are no longer reachable.

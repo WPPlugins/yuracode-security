@@ -470,7 +470,7 @@ class HtaccessManager {
 	private static function mark_write_error() {
 		set_transient(
 			self::ERROR_TRANSIENT,
-			__('YuraCode Security could not write to the .htaccess file.', 'yuracode-security'),
+			__('Bollwerk could not write to the .htaccess file.', 'yuracode-security'),
 			60,
 		);
 	}
