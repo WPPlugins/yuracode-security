@@ -1,6 +1,6 @@
 <?php
 
-namespace YuraCodeSecurity\Core;
+namespace Bollwerk\Core;
 
 class DisableSelfPing {
 	public static function init(array $settings) {
@@ -34,7 +34,7 @@ class DisableSelfPing {
 	public static function fields() {
 		return array(
 			array(
-				'yuracode-security_hardening_frontend',
+				'bollwerk_hardening_frontend',
 				'disable_self_ping',
 				__('Disable self-pingbacks', 'yuracode-security'),
 				'checkbox',

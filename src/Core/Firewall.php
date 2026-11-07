@@ -1,6 +1,6 @@
 <?php
 
-namespace YuraCodeSecurity\Core;
+namespace Bollwerk\Core;
 
 /**
  * Firewall feature (declarative group).
@@ -33,7 +33,7 @@ class Firewall {
 	public static function fields() {
 		return array(
 			array(
-				'yuracode-security_firewall_8g',
+				'bollwerk_firewall_8g',
 				'enabled',
 				__('Enable firewall', 'yuracode-security'),
 				'checkbox',
@@ -46,7 +46,7 @@ class Firewall {
 				),
 			),
 			array(
-				'yuracode-security_firewall_8g',
+				'bollwerk_firewall_8g',
 				'query_string',
 				__('Block malicious query strings', 'yuracode-security'),
 				'checkbox',
@@ -59,7 +59,7 @@ class Firewall {
 				),
 			),
 			array(
-				'yuracode-security_firewall_8g',
+				'bollwerk_firewall_8g',
 				'request_uri',
 				__('Block malicious request URIs', 'yuracode-security'),
 				'checkbox',
@@ -72,7 +72,7 @@ class Firewall {
 				),
 			),
 			array(
-				'yuracode-security_firewall_8g',
+				'bollwerk_firewall_8g',
 				'user_agent',
 				__('Block bad user agents', 'yuracode-security'),
 				'checkbox',
@@ -85,7 +85,7 @@ class Firewall {
 				),
 			),
 			array(
-				'yuracode-security_firewall_8g',
+				'bollwerk_firewall_8g',
 				'block_cli_tools',
 				__('Block command-line tools', 'yuracode-security'),
 				'checkbox',
@@ -98,7 +98,7 @@ class Firewall {
 				),
 			),
 			array(
-				'yuracode-security_firewall_8g',
+				'bollwerk_firewall_8g',
 				'referrer',
 				__('Block bad referrers', 'yuracode-security'),
 				'checkbox',
@@ -111,7 +111,7 @@ class Firewall {
 				),
 			),
 			array(
-				'yuracode-security_firewall_8g',
+				'bollwerk_firewall_8g',
 				'cookie',
 				__('Block suspicious cookies', 'yuracode-security'),
 				'checkbox',
@@ -121,7 +121,7 @@ class Firewall {
 				),
 			),
 			array(
-				'yuracode-security_firewall_8g',
+				'bollwerk_firewall_8g',
 				'request_method',
 				__('Block dangerous request methods', 'yuracode-security'),
 				'checkbox',
@@ -134,7 +134,7 @@ class Firewall {
 				),
 			),
 			array(
-				'yuracode-security_firewall_hardening',
+				'bollwerk_firewall_hardening',
 				'protect_config',
 				__('Protect wp-config.php and sensitive files', 'yuracode-security'),
 				'checkbox',
@@ -147,7 +147,7 @@ class Firewall {
 				),
 			),
 			array(
-				'yuracode-security_firewall_hardening',
+				'bollwerk_firewall_hardening',
 				'block_archives',
 				__('Block backup archives', 'yuracode-security'),
 				'checkbox',
@@ -160,7 +160,7 @@ class Firewall {
 				),
 			),
 			array(
-				'yuracode-security_firewall_hardening',
+				'bollwerk_firewall_hardening',
 				'block_includes',
 				__('Block direct access to wp-includes', 'yuracode-security'),
 				'checkbox',
@@ -173,7 +173,7 @@ class Firewall {
 				),
 			),
 			array(
-				'yuracode-security_firewall_hardening',
+				'bollwerk_firewall_hardening',
 				'protect_uploads',
 				__('Block PHP execution in uploads', 'yuracode-security'),
 				'checkbox',

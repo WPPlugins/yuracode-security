@@ -1,8 +1,8 @@
 <?php
 
-namespace YuraCodeSecurity\Core;
+namespace Bollwerk\Core;
 
-use YuraCodeSecurity\Helper\Headers;
+use Bollwerk\Helper\Headers;
 
 class Comments {
 	public static function init(array $settings) {
@@ -59,7 +59,7 @@ class Comments {
 	public static function fields() {
 		return array(
 			array(
-				'yuracode-security_hardening_core',
+				'bollwerk_hardening_core',
 				'disable_comments',
 				__('Disable comments', 'yuracode-security'),
 				'checkbox',
@@ -79,7 +79,7 @@ class Comments {
 	}
 
 	public static function dummy_comments_template() {
-		return YURACODESECURITY_DIR . 'templates/comments.php';
+		return BOLLWERK_DIR . 'templates/comments.php';
 	}
 
 	public static function block_comment_feed() {

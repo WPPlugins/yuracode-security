@@ -1,8 +1,8 @@
 <?php
 
-namespace YuraCodeSecurity\Core;
+namespace Bollwerk\Core;
 
-use YuraCodeSecurity\Helper\Headers;
+use Bollwerk\Helper\Headers;
 
 class DisableXmlRpc {
 	public static function init(array $settings) {
@@ -29,7 +29,7 @@ class DisableXmlRpc {
 	public static function fields() {
 		return array(
 			array(
-				'yuracode-security_hardening_core',
+				'bollwerk_hardening_core',
 				'disable_xmlrpc',
 				__('Disable XML-RPC', 'yuracode-security'),
 				'checkbox',

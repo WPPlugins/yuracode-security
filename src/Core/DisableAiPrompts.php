@@ -1,6 +1,6 @@
 <?php
 
-namespace YuraCodeSecurity\Core;
+namespace Bollwerk\Core;
 
 class DisableAiPrompts {
 	public static function supported() {
@@ -37,7 +37,7 @@ class DisableAiPrompts {
 
 		return array(
 			array(
-				'yuracode-security_hardening_api',
+				'bollwerk_hardening_api',
 				'disable_ai_prompts',
 				__('Disable AI prompts', 'yuracode-security'),
 				'checkbox',

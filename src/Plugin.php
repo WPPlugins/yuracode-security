@@ -1,28 +1,28 @@
 <?php
 
-namespace YuraCodeSecurity;
+namespace Bollwerk;
 
-use YuraCodeSecurity\Admin\SettingsPage;
-use YuraCodeSecurity\Core\AutoUpdateAll;
-use YuraCodeSecurity\Core\Comments;
-use YuraCodeSecurity\Core\DisableAiPrompts;
-use YuraCodeSecurity\Core\DisableAppPasswords;
-use YuraCodeSecurity\Core\DisableFileEdit;
-use YuraCodeSecurity\Core\DisableSelfPing;
-use YuraCodeSecurity\Core\DisableXmlRpc;
-use YuraCodeSecurity\Core\Emojis;
-use YuraCodeSecurity\Core\Firewall;
-use YuraCodeSecurity\Core\GenericLoginErrors;
-use YuraCodeSecurity\Core\HideVersion;
-use YuraCodeSecurity\Core\LoginProtection;
-use YuraCodeSecurity\Core\RestrictBatch;
-use YuraCodeSecurity\Core\SecurityHeaders;
-use YuraCodeSecurity\Core\TemplateGuard;
-use YuraCodeSecurity\Firewall\HtaccessManager;
-use YuraCodeSecurity\Helper\Ip;
+use Bollwerk\Admin\SettingsPage;
+use Bollwerk\Core\AutoUpdateAll;
+use Bollwerk\Core\Comments;
+use Bollwerk\Core\DisableAiPrompts;
+use Bollwerk\Core\DisableAppPasswords;
+use Bollwerk\Core\DisableFileEdit;
+use Bollwerk\Core\DisableSelfPing;
+use Bollwerk\Core\DisableXmlRpc;
+use Bollwerk\Core\Emojis;
+use Bollwerk\Core\Firewall;
+use Bollwerk\Core\GenericLoginErrors;
+use Bollwerk\Core\HideVersion;
+use Bollwerk\Core\LoginProtection;
+use Bollwerk\Core\RestrictBatch;
+use Bollwerk\Core\SecurityHeaders;
+use Bollwerk\Core\TemplateGuard;
+use Bollwerk\Firewall\HtaccessManager;
+use Bollwerk\Helper\Ip;
 
 class Plugin {
-	const OPTION = 'yuracode-security_settings';
+	const OPTION = 'bollwerk_settings';
 
 	/**
 	 * Feature registry, in settings-page order.
@@ -68,7 +68,7 @@ class Plugin {
 
 		SettingsPage::init();
 
-		do_action('yuracode_security_init');
+		do_action('bollwerk_init');
 	}
 
 	/**
@@ -133,7 +133,7 @@ class Plugin {
 		$network_plugins = get_site_option('active_sitewide_plugins', array());
 		$active = array_keys(is_array($network_plugins) ? $network_plugins : array());
 
-		if (!in_array(plugin_basename(YURACODESECURITY_FILE), $active, true)) {
+		if (!in_array(plugin_basename(BOLLWERK_FILE), $active, true)) {
 			return;
 		}
 
@@ -168,6 +168,6 @@ class Plugin {
 			$defaults = array_replace_recursive($defaults, $class::defaults());
 		}
 
-		return apply_filters('yuracode_security_defaults', $defaults);
+		return apply_filters('bollwerk_defaults', $defaults);
 	}
 }

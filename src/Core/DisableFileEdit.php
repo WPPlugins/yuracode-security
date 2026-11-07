@@ -1,6 +1,6 @@
 <?php
 
-namespace YuraCodeSecurity\Core;
+namespace Bollwerk\Core;
 
 class DisableFileEdit {
 	public static function init(array $settings) {
@@ -22,7 +22,7 @@ class DisableFileEdit {
 	public static function fields() {
 		return array(
 			array(
-				'yuracode-security_hardening_core',
+				'bollwerk_hardening_core',
 				'disable_file_edit',
 				__('Disable theme/plugin file editor', 'yuracode-security'),
 				'checkbox',

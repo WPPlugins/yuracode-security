@@ -1,6 +1,6 @@
 <?php
 
-namespace YuraCodeSecurity\Firewall;
+namespace Bollwerk\Firewall;
 
 /**
  * Detects a missing WordPress rewrite block in the root .htaccess.

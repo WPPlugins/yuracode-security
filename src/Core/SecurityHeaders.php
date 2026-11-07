@@ -1,6 +1,6 @@
 <?php
 
-namespace YuraCodeSecurity\Core;
+namespace Bollwerk\Core;
 
 class SecurityHeaders {
 	public static function init(array $settings) {
@@ -54,7 +54,7 @@ class SecurityHeaders {
 	public static function fields() {
 		return array(
 			array(
-				'yuracode-security_hardening_frontend',
+				'bollwerk_hardening_frontend',
 				'security_headers',
 				__('Send security headers', 'yuracode-security'),
 				'checkbox',

@@ -1,8 +1,8 @@
 <?php
 
-namespace YuraCodeSecurity\Admin;
+namespace Bollwerk\Admin;
 
-use YuraCodeSecurity\Plugin;
+use Bollwerk\Plugin;
 
 /**
  * Renders a single settings-schema field.
@@ -17,11 +17,11 @@ class FieldRenderer {
 		$name = Plugin::OPTION . self::name_path($args['path']);
 		$id = isset($args['id']) ? $args['id'] : '';
 		?>
-		<label class="ycs-switch">
+		<label class="bollwerk-switch">
 			<input type="checkbox" id="<?php echo esc_attr($id); ?>" name="<?php echo esc_attr(
 				$name,
 			); ?>" value="1" <?php checked(!empty($value)); ?> <?php disabled(!empty($args['disabled'])); ?> />
-			<span class="ycs-switch__slider"></span>
+			<span class="bollwerk-switch__slider"></span>
 		</label>
 		<?php
 	}
@@ -126,7 +126,8 @@ class FieldRenderer {
 		$full = 'textarea' === $type;
 		$depends_id = self::dependency_id(isset($args['depends_on']) ? $args['depends_on'] : '');
 		$disabled = self::is_disabled($args);
-		$classes = 'ycs-field' . ($full ? ' ycs-field--full' : '') . ($disabled ? ' ycs-field--disabled' : '');
+		$classes =
+			'bollwerk-field' . ($full ? ' bollwerk-field--full' : '') . ($disabled ? ' bollwerk-field--disabled' : '');
 
 		// @mago-expect lint:no-unescaped-output
 		echo
@@ -136,17 +137,17 @@ class FieldRenderer {
 				. ('' !== $depends_id ? ' data-depends-on="' . esc_attr($depends_id) . '"' : '')
 				. '>';
 
-		echo '<div class="ycs-field__label">';
+		echo '<div class="bollwerk-field__label">';
 		echo '<label for="' . esc_attr($id) . '">' . esc_html($label) . '</label>';
 		if (!empty($args['pro'])) {
-			echo ' <span class="ycs-badge">PRO</span>';
+			echo ' <span class="bollwerk-badge">PRO</span>';
 		}
 		if ('' !== $tip) {
-			echo ' <span class="ycs-tip" data-tip="' . esc_attr($tip) . '">?</span>';
+			echo ' <span class="bollwerk-tip" data-tip="' . esc_attr($tip) . '">?</span>';
 		}
 		echo '</div>';
 
-		echo '<div class="ycs-field__control">';
+		echo '<div class="bollwerk-field__control">';
 		$args['id'] = $id;
 		call_user_func(array(self::class, $type . '_field'), $args);
 		echo '</div>';

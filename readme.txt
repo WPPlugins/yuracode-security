@@ -4,7 +4,7 @@ Tags: security, firewall, login, spam, malware
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.0.10
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -85,6 +85,9 @@ The built-in firewall ruleset is the excellent [8G Firewall](https://perishablep
 3. The firewall: malicious traffic is blocked before it reaches your site.
 
 == Changelog ==
+
+= 1.1.0 =
+* Renamed the plugin internals, settings, hooks, and firewall markers to Bollwerk.
 
 = 1.0.10 =
 * Link the plugin homepage and author to the new store.

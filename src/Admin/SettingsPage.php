@@ -1,18 +1,18 @@
 <?php
 
-namespace YuraCodeSecurity\Admin;
+namespace Bollwerk\Admin;
 
-use YuraCodeSecurity\Firewall\HtaccessManager;
-use YuraCodeSecurity\Firewall\RewriteCheck;
-use YuraCodeSecurity\Plugin;
+use Bollwerk\Firewall\HtaccessManager;
+use Bollwerk\Firewall\RewriteCheck;
+use Bollwerk\Plugin;
 
 class SettingsPage {
-	const OPTION_GROUP = 'yuracode-security_settings_group';
-	const PAGE = 'yuracode-security';
+	const OPTION_GROUP = 'bollwerk_settings_group';
+	const PAGE = 'bollwerk';
 
 	// Placeholder tab on subsites of a multisite network: the firewall is
 	// network-managed, so its real sections collapse into this read-only one.
-	const NETWORK_FIREWALL_SECTION = 'yuracode-security_network_firewall';
+	const NETWORK_FIREWALL_SECTION = 'bollwerk_network_firewall';
 
 	public static function init() {
 		add_action('admin_menu', array(self::class, 'add_menu'));
@@ -31,7 +31,10 @@ class SettingsPage {
 			__('Bollwerk', 'yuracode-security'),
 			'manage_options',
 			self::PAGE,
-			array(self::class, 'render'),
+			array(
+				self::class,
+				'render',
+			),
 		);
 	}
 
@@ -40,19 +43,8 @@ class SettingsPage {
 			return;
 		}
 
-		wp_enqueue_style(
-			'yuracode-security-admin',
-			YURACODESECURITY_URL . 'assets/admin.css',
-			array(),
-			YURACODESECURITY_VERSION,
-		);
-		wp_enqueue_script(
-			'yuracode-security-admin',
-			YURACODESECURITY_URL . 'assets/admin.js',
-			array(),
-			YURACODESECURITY_VERSION,
-			true,
-		);
+		wp_enqueue_style('bollwerk-admin', BOLLWERK_URL . 'assets/admin.css', array(), BOLLWERK_VERSION);
+		wp_enqueue_script('bollwerk-admin', BOLLWERK_URL . 'assets/admin.js', array(), BOLLWERK_VERSION, true);
 	}
 
 	public static function register_settings() {
@@ -184,11 +176,11 @@ class SettingsPage {
 			return;
 		}
 
-		$extra_tabs = apply_filters('yuracode_security_admin_tabs', array());
-		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- ycs_tab is display-only UI state (sanitized), not form processing.
-		$active_tab = isset($_GET['ycs_tab']) ? sanitize_key(wp_unslash($_GET['ycs_tab'])) : '';
+		$extra_tabs = apply_filters('bollwerk_admin_tabs', array());
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- bollwerk_tab is display-only UI state (sanitized), not form processing.
+		$active_tab = isset($_GET['bollwerk_tab']) ? sanitize_key(wp_unslash($_GET['bollwerk_tab'])) : '';
 
-		// Direct links to a tab (?ycs_tab=<id>) only activate known schema
+		// Direct links to a tab (?bollwerk_tab=<id>) only activate known schema
 		// sections or extra tabs; anything else falls back to the first tab.
 		$known_tabs = array_merge(array_keys(self::visible_sections()), array_keys($extra_tabs));
 
@@ -196,10 +188,10 @@ class SettingsPage {
 			$active_tab = '';
 		}
 		?>
-		<div class="wrap ycs-wrap">
-			<div class="ycs-header">
+		<div class="wrap bollwerk-wrap">
+			<div class="bollwerk-header">
 				<h1><?php esc_html_e('Bollwerk', 'yuracode-security'); ?></h1>
-				<p class="ycs-subtitle"><?php esc_html_e(
+				<p class="bollwerk-subtitle"><?php esc_html_e(
 					'Harden WordPress, protect the login form, and deploy the 8G firewall, all from one place.',
 					'yuracode-security',
 				); ?></p>
@@ -207,12 +199,12 @@ class SettingsPage {
 
 			<?php AutoUpdate::render(); ?>
 
-			<div class="ycs-tabs" role="tablist">
+			<div class="bollwerk-tabs" role="tablist">
 				<?php self::render_schema_tab_buttons($active_tab); ?>
 				<?php self::render_extra_tab_buttons($extra_tabs, $active_tab); ?>
 			</div>
 
-			<form method="post" action="options.php" id="ycs-settings-form">
+			<form method="post" action="options.php" id="bollwerk-settings-form">
 				<?php settings_fields(self::OPTION_GROUP); ?>
 				<?php self::render_schema_panels($active_tab); ?>
 				<?php submit_button(); ?>
@@ -231,7 +223,7 @@ class SettingsPage {
 				type="button"
 				role="tab"
 				id="tab-<?php echo esc_attr($id); ?>"
-				class="ycs-tab<?php echo self::schema_tab_active($id, $active_tab, $first) ? ' is-active' : ''; ?>"
+				class="bollwerk-tab<?php echo self::schema_tab_active($id, $active_tab, $first) ? ' is-active' : ''; ?>"
 				aria-selected="<?php echo self::schema_tab_active($id, $active_tab, $first) ? 'true' : 'false'; ?>"
 				aria-controls="panel-<?php echo esc_attr($id); ?>"
 				data-tab="<?php echo esc_attr($id); ?>"
@@ -250,7 +242,7 @@ class SettingsPage {
 				type="button"
 				role="tab"
 				id="tab-<?php echo esc_attr($id); ?>"
-				class="ycs-tab<?php echo $active_tab === $id ? ' is-active' : ''; ?>"
+				class="bollwerk-tab<?php echo $active_tab === $id ? ' is-active' : ''; ?>"
 				aria-selected="<?php echo $active_tab === $id ? 'true' : 'false'; ?>"
 				aria-controls="panel-<?php echo esc_attr($id); ?>"
 				data-tab="<?php echo esc_attr($id); ?>"
@@ -266,18 +258,18 @@ class SettingsPage {
 		foreach (self::visible_sections() as $id => $section): ?>
 			<div
 				id="panel-<?php echo esc_attr($id); ?>"
-				class="ycs-tab-panel<?php echo self::schema_tab_active($id, $active_tab, $first) ? ' is-active' : ''; ?>"
+				class="bollwerk-tab-panel<?php echo self::schema_tab_active($id, $active_tab, $first) ? ' is-active' : ''; ?>"
 				role="tabpanel"
 				aria-labelledby="tab-<?php echo esc_attr($id); ?>"
 			>
-				<div class="ycs-card">
-					<div class="ycs-card__head">
+				<div class="bollwerk-card">
+					<div class="bollwerk-card__head">
 						<h2><?php echo esc_html($section['title']); ?></h2>
 						<?php if (!empty($section['desc'])): ?>
 							<p class="description"><?php echo esc_html($section['desc']); ?></p>
 						<?php endif; ?>
 					</div>
-					<div class="ycs-fields">
+					<div class="bollwerk-fields">
 						<?php
 
 						if (self::NETWORK_FIREWALL_SECTION === $id) {
@@ -306,11 +298,11 @@ class SettingsPage {
 			return;
 		}
 		?>
-		<div class="ycs-tab-panels">
+		<div class="bollwerk-tab-panels">
 			<?php foreach ($extra_tabs as $id => $tab): ?>
 				<div
 					id="panel-<?php echo esc_attr($id); ?>"
-					class="ycs-tab-panel<?php echo $active_tab === $id ? ' is-active' : ''; ?>"
+					class="bollwerk-tab-panel<?php echo $active_tab === $id ? ' is-active' : ''; ?>"
 					role="tabpanel"
 					aria-labelledby="tab-<?php echo esc_attr($id); ?>"
 				>
@@ -367,11 +359,11 @@ class SettingsPage {
 	/**
 	 * Whether a schema section belongs to the network-managed firewall.
 	 *
-	 * Add-ons registering firewall sections reuse the `yuracode-security_firewall*`
+	 * Add-ons registering firewall sections reuse the `bollwerk_firewall*`
 	 * prefix, so they collapse on subsites too.
 	 */
 	private static function is_firewall_section($id) {
-		return str_starts_with((string) $id, 'yuracode-security_firewall');
+		return str_starts_with((string) $id, 'bollwerk_firewall');
 	}
 
 	private static function schema_tab_active($id, $active_tab, $first) {

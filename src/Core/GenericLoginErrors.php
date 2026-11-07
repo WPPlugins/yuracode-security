@@ -1,6 +1,6 @@
 <?php
 
-namespace YuraCodeSecurity\Core;
+namespace Bollwerk\Core;
 
 class GenericLoginErrors {
 	public static function init(array $settings) {
@@ -28,7 +28,7 @@ class GenericLoginErrors {
 	public static function fields() {
 		return array(
 			array(
-				'yuracode-security_hardening_core',
+				'bollwerk_hardening_core',
 				'generic_login_errors',
 				__('Generic login error messages', 'yuracode-security'),
 				'checkbox',

@@ -1,42 +1,42 @@
 <?php
 
-namespace YuraCodeSecurity\Admin;
+namespace Bollwerk\Admin;
 
-use YuraCodeSecurity\Plugin;
+use Bollwerk\Plugin;
 
 class Schema {
 	public static function sections() {
 		$sections = array(
-			'yuracode-security_hardening_core' => array(
+			'bollwerk_hardening_core' => array(
 				'title' => __('WordPress Core', 'yuracode-security'),
 				'desc' => __('Core hardening: XML-RPC, version disclosure, and login messages.', 'yuracode-security'),
 			),
-			'yuracode-security_hardening_api' => array(
+			'bollwerk_hardening_api' => array(
 				'title' => __('APIs & External Requests', 'yuracode-security'),
 				'desc' => __('Disable application passwords and AI prompts.', 'yuracode-security'),
 			),
-			'yuracode-security_hardening_frontend' => array(
+			'bollwerk_hardening_frontend' => array(
 				'title' => __('Front-end & Head Cleanup', 'yuracode-security'),
 				'desc' => __('Remove bloat and privacy leaks from the front end.', 'yuracode-security'),
 			),
-			'yuracode-security_login' => array(
+			'bollwerk_login' => array(
 				'title' => __('Login Protection', 'yuracode-security'),
 				'desc' => __('Limit failed login attempts and lock out brute-force attacks.', 'yuracode-security'),
 			),
-			'yuracode-security_firewall_8g' => array(
+			'bollwerk_firewall_8g' => array(
 				'title' => __('Firewall: 8G Ruleset', 'yuracode-security'),
 				'desc' => __(
 					'Blocks malicious requests at the Apache level, before WordPress loads. Powered by the open-source 8G Firewall by Perishable Press (perishablepress.com).',
 					'yuracode-security',
 				),
 			),
-			'yuracode-security_firewall_hardening' => array(
+			'bollwerk_firewall_hardening' => array(
 				'title' => __('Firewall: Apache Hardening', 'yuracode-security'),
 				'desc' => __('Extra .htaccess protections for sensitive files and uploads.', 'yuracode-security'),
 			),
 		);
 
-		return apply_filters('yuracode_security_schema_sections', $sections);
+		return apply_filters('bollwerk_schema_sections', $sections);
 	}
 
 	public static function fields() {
@@ -49,6 +49,6 @@ class Schema {
 			}
 		}
 
-		return apply_filters('yuracode_security_schema_fields', $fields);
+		return apply_filters('bollwerk_schema_fields', $fields);
 	}
 }

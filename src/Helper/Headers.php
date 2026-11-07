@@ -1,6 +1,6 @@
 <?php
 
-namespace YuraCodeSecurity\Helper;
+namespace Bollwerk\Helper;
 
 class Headers {
 	public static function remove_pingback($headers) {

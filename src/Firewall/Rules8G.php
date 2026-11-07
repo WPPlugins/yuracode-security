@@ -1,6 +1,6 @@
 <?php
 
-namespace YuraCodeSecurity\Firewall;
+namespace Bollwerk\Firewall;
 
 class Rules8G {
 	const CATEGORY_MAP = array(
@@ -13,7 +13,7 @@ class Rules8G {
 	);
 
 	public static function block(array $settings, $host = null) {
-		$file = YURACODESECURITY_DIR . 'rules/8G-Firewall.txt';
+		$file = BOLLWERK_DIR . 'rules/8G-Firewall.txt';
 
 		if (!is_file($file)) {
 			return '';
@@ -40,7 +40,7 @@ class Rules8G {
 		$firewall = $settings['firewall'];
 
 		$out = array();
-		$out[] = '# BEGIN YuraCode Security';
+		$out[] = '# BEGIN Bollwerk';
 		$out[] = '# 8G Firewall v1.5 (Perishable Press) - managed by Bollwerk';
 		$out[] = '';
 
@@ -95,7 +95,7 @@ class Rules8G {
 		// Add-on .htaccess sections via a filter: each entry is
 		// [key, file, label] and renders when the merged settings have
 		// the key enabled. The base knows nothing about add-on keys.
-		foreach (apply_filters('yuracode_security_firewall_sections', array()) as $entry) {
+		foreach (apply_filters('bollwerk_firewall_sections', array()) as $entry) {
 			if (
 				empty($entry['key'])
 				|| empty($entry['file'])
@@ -108,7 +108,7 @@ class Rules8G {
 			$out = array_merge($out, self::section_block($entry['file'], $entry['label']));
 		}
 
-		$out[] = '# END YuraCode Security';
+		$out[] = '# END Bollwerk';
 
 		return implode("\n", $out);
 	}

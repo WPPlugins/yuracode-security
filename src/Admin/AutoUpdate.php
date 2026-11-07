@@ -1,8 +1,8 @@
 <?php
 
-namespace YuraCodeSecurity\Admin;
+namespace Bollwerk\Admin;
 
-use YuraCodeSecurity\Core\AutoUpdateAll;
+use Bollwerk\Core\AutoUpdateAll;
 
 /**
  * "Enable auto-updates" banner for the settings screen.
@@ -14,11 +14,11 @@ use YuraCodeSecurity\Core\AutoUpdateAll;
  * sanitizer only persists schema keys.
  */
 class AutoUpdate {
-	const HANDLE = 'yuracode_security_auto_update';
-	const OPTION = 'yuracode-security_auto_update_notice';
+	const HANDLE = 'bollwerk_auto_update';
+	const OPTION = 'bollwerk_auto_update_notice';
 
 	public static function basename() {
-		return plugin_basename(YURACODESECURITY_FILE);
+		return plugin_basename(BOLLWERK_FILE);
 	}
 
 	public static function is_enabled() {
@@ -84,7 +84,7 @@ class AutoUpdate {
 		check_admin_referer(self::HANDLE);
 
 		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- verified by check_admin_referer() above.
-		$choice = isset($_POST['ycs_auto_update']) ? sanitize_key(wp_unslash($_POST['ycs_auto_update'])) : '';
+		$choice = isset($_POST['bollwerk_auto_update']) ? sanitize_key(wp_unslash($_POST['bollwerk_auto_update'])) : '';
 
 		if ('yes' === $choice) {
 			self::set_enabled(true);
@@ -117,18 +117,18 @@ class AutoUpdate {
 				'yuracode-security',
 			);
 		?>
-		<div class="notice notice-info ycs-auto-update">
+		<div class="notice notice-info bollwerk-auto-update">
 			<p><?php echo esc_html($message); ?></p>
 			<form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>">
 				<input type="hidden" name="action" value="<?php echo esc_attr(self::HANDLE); ?>" />
 				<?php wp_nonce_field(self::HANDLE); ?>
 				<p>
 					<?php if ($can_enable): ?>
-						<button type="submit" name="ycs_auto_update" value="yes" class="button button-primary">
+						<button type="submit" name="bollwerk_auto_update" value="yes" class="button button-primary">
 							<?php esc_html_e('Yes, enable auto-updates', 'yuracode-security'); ?>
 						</button>
 					<?php endif; ?>
-					<button type="submit" name="ycs_auto_update" value="no" class="button-link">
+					<button type="submit" name="bollwerk_auto_update" value="no" class="button-link">
 						<?php echo esc_html($can_enable ? __('No thanks', 'yuracode-security') : __('Dismiss', 'yuracode-security')); ?>
 					</button>
 				</p>

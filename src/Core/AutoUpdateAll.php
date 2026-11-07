@@ -1,8 +1,8 @@
 <?php
 
-namespace YuraCodeSecurity\Core;
+namespace Bollwerk\Core;
 
-use YuraCodeSecurity\Plugin;
+use Bollwerk\Plugin;
 
 /**
  * Auto-update every plugin and theme.
@@ -67,7 +67,7 @@ class AutoUpdateAll {
 	public static function fields() {
 		return array(
 			array(
-				'yuracode-security_hardening_core',
+				'bollwerk_hardening_core',
 				'auto_update_all',
 				__('Auto-update all plugins and themes', 'yuracode-security'),
 				'checkbox',

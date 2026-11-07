@@ -1,6 +1,6 @@
 <?php
 
-namespace YuraCodeSecurity\Core;
+namespace Bollwerk\Core;
 
 class HideVersion {
 	public static function init(array $settings) {
@@ -33,7 +33,7 @@ class HideVersion {
 	public static function fields() {
 		return array(
 			array(
-				'yuracode-security_hardening_core',
+				'bollwerk_hardening_core',
 				'hide_version',
 				__('Hide WordPress version', 'yuracode-security'),
 				'checkbox',

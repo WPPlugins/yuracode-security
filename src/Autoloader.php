@@ -1,9 +1,9 @@
 <?php
 
-namespace YuraCodeSecurity;
+namespace Bollwerk;
 
 class Autoloader {
-	const PREFIX = 'YuraCodeSecurity\\';
+	const PREFIX = 'Bollwerk\\';
 
 	public static function register() {
 		spl_autoload_register(array(self::class, 'autoload'));

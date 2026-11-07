@@ -1,6 +1,6 @@
 <?php
 
-namespace YuraCodeSecurity\Core;
+namespace Bollwerk\Core;
 
 /**
  * Template-inclusion guard.
@@ -26,14 +26,14 @@ class TemplateGuard {
 	 * Fires when a template path is rejected, before the safe fallback is
 	 * returned. Add-ons can log it or override the fallback.
 	 */
-	const ACTION_BLOCKED = 'yuracode_security_blocked_template';
+	const ACTION_BLOCKED = 'bollwerk_blocked_template';
 
 	/**
 	 * Filters the roots a resolved template is allowed to live under.
 	 *
 	 * @param string[] $roots Absolute directory paths.
 	 */
-	const FILTER_ROOTS = 'yuracode_security_allowed_template_roots';
+	const FILTER_ROOTS = 'bollwerk_allowed_template_roots';
 
 	public static function init(array $settings) {
 		$hardening = isset($settings['hardening']) ? $settings['hardening'] : array();
@@ -286,7 +286,7 @@ class TemplateGuard {
 	public static function fields() {
 		return array(
 			array(
-				'yuracode-security_hardening_core',
+				'bollwerk_hardening_core',
 				'template_guard',
 				__('Validate template paths', 'yuracode-security'),
 				'checkbox',

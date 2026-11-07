@@ -1,6 +1,6 @@
 <?php
 
-namespace YuraCodeSecurity\Core;
+namespace Bollwerk\Core;
 
 /**
  * Restrict the REST batch API to users who can edit content.
@@ -42,7 +42,7 @@ class RestrictBatch {
 			return $result;
 		}
 
-		$capability = apply_filters('yuracode_security_batch_capability', 'edit_posts');
+		$capability = apply_filters('bollwerk_batch_capability', 'edit_posts');
 
 		if (current_user_can($capability)) {
 			return $result;
@@ -82,7 +82,7 @@ class RestrictBatch {
 	public static function fields() {
 		return array(
 			array(
-				'yuracode-security_hardening_api',
+				'bollwerk_hardening_api',
 				'restrict_batch',
 				__('Restrict the REST batch API', 'yuracode-security'),
 				'checkbox',

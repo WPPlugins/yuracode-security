@@ -1,6 +1,6 @@
 <?php
 
-namespace YuraCodeSecurity\Helper;
+namespace Bollwerk\Helper;
 
 class Ip {
 	public static function current() {
@@ -14,6 +14,6 @@ class Ip {
 	public static function key() {
 		$ip = self::current();
 
-		return 'yuracode-security_attempts_' . md5($ip ? $ip : 'unknown');
+		return 'bollwerk_attempts_' . md5($ip ? $ip : 'unknown');
 	}
 }

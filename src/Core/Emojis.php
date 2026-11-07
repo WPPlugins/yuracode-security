@@ -1,6 +1,6 @@
 <?php
 
-namespace YuraCodeSecurity\Core;
+namespace Bollwerk\Core;
 
 class Emojis {
 	public static function init(array $settings) {
@@ -33,7 +33,7 @@ class Emojis {
 	public static function fields() {
 		return array(
 			array(
-				'yuracode-security_hardening_frontend',
+				'bollwerk_hardening_frontend',
 				'disable_emojis',
 				__('Disable emojis', 'yuracode-security'),
 				'checkbox',

@@ -1,6 +1,6 @@
 <?php
 
-namespace YuraCodeSecurity\Core;
+namespace Bollwerk\Core;
 
 class DisableAppPasswords {
 	public static function init(array $settings) {
@@ -24,7 +24,7 @@ class DisableAppPasswords {
 	public static function fields() {
 		return array(
 			array(
-				'yuracode-security_hardening_api',
+				'bollwerk_hardening_api',
 				'disable_app_passwords',
 				__('Disable application passwords', 'yuracode-security'),
 				'checkbox',

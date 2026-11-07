@@ -1,10 +1,10 @@
 <?php
 
-namespace YuraCodeSecurity\Core;
+namespace Bollwerk\Core;
 
+use Bollwerk\Helper\Ip;
+use Bollwerk\Plugin;
 use WP_Error;
-use YuraCodeSecurity\Helper\Ip;
-use YuraCodeSecurity\Plugin;
 
 class LoginProtection {
 	public static function init(array $settings) {
@@ -88,7 +88,7 @@ class LoginProtection {
 	public static function fields() {
 		return array(
 			array(
-				'yuracode-security_login',
+				'bollwerk_login',
 				'limit_attempts',
 				__('Limit failed login attempts', 'yuracode-security'),
 				'checkbox',
@@ -101,7 +101,7 @@ class LoginProtection {
 				),
 			),
 			array(
-				'yuracode-security_login',
+				'bollwerk_login',
 				'max_attempts',
 				__('Maximum attempts', 'yuracode-security'),
 				'number',
@@ -116,7 +116,7 @@ class LoginProtection {
 				),
 			),
 			array(
-				'yuracode-security_login',
+				'bollwerk_login',
 				'lockout_minutes',
 				__('Lockout duration (minutes)', 'yuracode-security'),
 				'number',

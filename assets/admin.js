@@ -1,12 +1,12 @@
 (function () {
 	'use strict';
 
-	var tabs = document.querySelectorAll('.ycs-tab');
-	var panels = document.querySelectorAll('.ycs-tab-panel');
-	var settingsForm = document.getElementById('ycs-settings-form');
+	var tabs = document.querySelectorAll('.bollwerk-tab');
+	var panels = document.querySelectorAll('.bollwerk-tab-panel');
+	var settingsForm = document.getElementById('bollwerk-settings-form');
 
 	function setActive(target) {
-		var isIntegrity = (target === 'yuracode-security_integrity');
+		var isIntegrity = (target === 'bollwerk_integrity');
 
 		tabs.forEach(function (t) {
 			var active = (t.getAttribute('data-tab') === target);
@@ -40,12 +40,12 @@
 		var url = new URL(window.location.href);
 
 		if (target) {
-			url.searchParams.set('ycs_tab', target);
+			url.searchParams.set('bollwerk_tab', target);
 		} else {
-			url.searchParams.delete('ycs_tab');
+			url.searchParams.delete('bollwerk_tab');
 		}
 
-		var referer = document.querySelector('#ycs-settings-form input[name="_wp_http_referer"]');
+		var referer = document.querySelector('#bollwerk-settings-form input[name="_wp_http_referer"]');
 
 		if (referer) {
 			referer.value = url.toString();
@@ -58,7 +58,7 @@
 
 	// Reconcile on load: after running the integrity check the page reloads
 	// with that tab pre-selected server-side, so hide the settings form too.
-	var initial = document.querySelector('.ycs-tab.is-active');
+	var initial = document.querySelector('.bollwerk-tab.is-active');
 	if (initial) {
 		setActive(initial.getAttribute('data-tab'));
 	}
@@ -67,19 +67,19 @@
 	// categories plus the hardening/upload protections, including add-on
 	// sections) while it is off. Values are preserved so re-enabling restores
 	// the previous configuration.
-	var firewallMaster = document.getElementById('yuracode-security_firewall_8g_enabled');
+	var firewallMaster = document.getElementById('bollwerk_firewall_8g_enabled');
 
 	function syncFirewallToggles() {
 		var off = !firewallMaster.checked;
 
 		document.querySelectorAll(
-			'#panel-yuracode-security_firewall_8g .ycs-field, #panel-yuracode-security_firewall_hardening .ycs-field'
+			'#panel-bollwerk_firewall_8g .bollwerk-field, #panel-bollwerk_firewall_hardening .bollwerk-field'
 		).forEach(function (field) {
 			if (field.querySelector('input') === firewallMaster) {
 				return;
 			}
 
-			field.classList.toggle('ycs-field--disabled', off);
+			field.classList.toggle('bollwerk-field--disabled', off);
 		});
 	}
 
@@ -92,7 +92,7 @@
 	// that master toggle is off. Values are preserved (the server keeps the
 	// value), so re-enabling the master restores the previous setting. This
 	// is the generic form of the firewall block above.
-	document.querySelectorAll('.ycs-field[data-depends-on]').forEach(function (field) {
+	document.querySelectorAll('.bollwerk-field[data-depends-on]').forEach(function (field) {
 		var master = document.getElementById(field.getAttribute('data-depends-on'));
 
 		if (!master) {
@@ -100,7 +100,7 @@
 		}
 
 		function sync() {
-			field.classList.toggle('ycs-field--disabled', !master.checked);
+			field.classList.toggle('bollwerk-field--disabled', !master.checked);
 		}
 
 		master.addEventListener('change', sync);

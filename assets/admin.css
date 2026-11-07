@@ -1,15 +1,15 @@
-.ycs-wrap .ycs-header {
+.bollwerk-wrap .bollwerk-header {
 	margin-bottom: 18px;
 }
 
-.ycs-wrap .ycs-subtitle {
+.bollwerk-wrap .bollwerk-subtitle {
 	margin-top: -6px;
 	color: #646970;
 	font-size: 14px;
 }
 
 /* Tabs */
-.ycs-tabs {
+.bollwerk-tabs {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 2px;
@@ -18,7 +18,7 @@
 	max-width: 1280px;
 }
 
-.ycs-tab {
+.bollwerk-tab {
 	appearance: none;
 	border: 1px solid transparent;
 	border-bottom: none;
@@ -32,28 +32,28 @@
 	color: #50575e;
 }
 
-.ycs-tab:hover {
+.bollwerk-tab:hover {
 	background: #f0f0f1;
 	color: #2271b1;
 }
 
-.ycs-tab.is-active {
+.bollwerk-tab.is-active {
 	background: #fff;
 	border-color: #c3c4c7;
 	color: #1d2327;
 	font-weight: 600;
 }
 
-.ycs-tab-panel {
+.bollwerk-tab-panel {
 	display: none;
 }
 
-.ycs-tab-panel.is-active {
+.bollwerk-tab-panel.is-active {
 	display: block;
 }
 
 /* Card */
-.ycs-card {
+.bollwerk-card {
 	background: #fff;
 	border: 1px solid #dcdcde;
 	border-radius: 8px;
@@ -62,26 +62,26 @@
 	max-width: 960px;
 }
 
-.ycs-card__head {
+.bollwerk-card__head {
 	border-bottom: 1px solid #f0f0f1;
 	margin: 0 -20px 14px;
 	padding: 16px 20px;
 }
 
-.ycs-card__head h2 {
+.bollwerk-card__head h2 {
 	margin: 0 0 4px;
 	font-size: 15px;
 }
 
-.ycs-card__head .description {
+.bollwerk-card__head .description {
 	margin: 0;
 }
 
-.ycs-fields {
+.bollwerk-fields {
 	padding: 4px 0 8px;
 }
 
-.ycs-field {
+.bollwerk-field {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
@@ -90,40 +90,40 @@
 	border-bottom: 1px solid #f0f0f1;
 }
 
-.ycs-field:last-child {
+.bollwerk-field:last-child {
 	border-bottom: none;
 }
 
-.ycs-field__label {
+.bollwerk-field__label {
 	font-size: 14px;
 	color: #1d2327;
 }
 
-.ycs-field__control {
+.bollwerk-field__control {
 	flex: 0 0 auto;
 }
 
-.ycs-field--full {
+.bollwerk-field--full {
 	display: block;
 }
 
-.ycs-field--full .ycs-field__control {
+.bollwerk-field--full .bollwerk-field__control {
 	margin-top: 10px;
 }
 
-.ycs-field--full .ycs-field__control .large-text {
+.bollwerk-field--full .bollwerk-field__control .large-text {
 	width: 100%;
 }
 
 /* Sub-toggles greyed out while their master switch is off. */
-.ycs-field--disabled {
+.bollwerk-field--disabled {
 	opacity: 0.5;
 	pointer-events: none;
 	user-select: none;
 }
 
 /* Toggle switch */
-.ycs-switch {
+.bollwerk-switch {
 	position: relative;
 	display: inline-block;
 	width: 40px;
@@ -131,13 +131,13 @@
 	flex: 0 0 auto;
 }
 
-.ycs-switch input {
+.bollwerk-switch input {
 	opacity: 0;
 	width: 0;
 	height: 0;
 }
 
-.ycs-switch__slider {
+.bollwerk-switch__slider {
 	position: absolute;
 	cursor: pointer;
 	top: 0;
@@ -149,7 +149,7 @@
 	transition: background-color 0.2s;
 }
 
-.ycs-switch__slider::before {
+.bollwerk-switch__slider::before {
 	content: "";
 	position: absolute;
 	height: 16px;
@@ -162,20 +162,20 @@
 	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
 }
 
-.ycs-switch input:checked + .ycs-switch__slider {
+.bollwerk-switch input:checked + .bollwerk-switch__slider {
 	background: #2271b1;
 }
 
-.ycs-switch input:checked + .ycs-switch__slider::before {
+.bollwerk-switch input:checked + .bollwerk-switch__slider::before {
 	transform: translateX(18px);
 }
 
-.ycs-switch input:focus + .ycs-switch__slider {
+.bollwerk-switch input:focus + .bollwerk-switch__slider {
 	box-shadow: 0 0 0 2px rgba(34, 113, 177, 0.4);
 }
 
 /* Tooltip */
-.ycs-badge {
+.bollwerk-badge {
 	display: inline-block;
 	margin-left: 6px;
 	padding: 1px 6px;
@@ -190,7 +190,7 @@
 	vertical-align: 1px;
 }
 
-.ycs-tip {
+.bollwerk-tip {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
@@ -208,14 +208,14 @@
 	vertical-align: 1px;
 }
 
-.ycs-tip:hover,
-.ycs-tip:focus {
+.bollwerk-tip:hover,
+.bollwerk-tip:focus {
 	background: #2271b1;
 	outline: none;
 }
 
-.ycs-tip:hover::after,
-.ycs-tip:focus::after {
+.bollwerk-tip:hover::after,
+.bollwerk-tip:focus::after {
 	content: attr(data-tip);
 	position: absolute;
 	left: 0;
@@ -236,8 +236,8 @@
 	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
 }
 
-.ycs-tip:hover::before,
-.ycs-tip:focus::before {
+.bollwerk-tip:hover::before,
+.bollwerk-tip:focus::before {
 	content: "";
 	position: absolute;
 	left: 6px;
@@ -248,23 +248,23 @@
 }
 
 /* Auto-update banner */
-.ycs-wrap .ycs-auto-update {
+.bollwerk-wrap .bollwerk-auto-update {
 	margin: 5px 0 18px;
 }
 
-.ycs-wrap .ycs-auto-update form {
+.bollwerk-wrap .bollwerk-auto-update form {
 	margin: 0;
 }
 
-.ycs-wrap .ycs-auto-update form p {
+.bollwerk-wrap .bollwerk-auto-update form p {
 	margin: 4px 0 2px;
 }
 
-.ycs-wrap .ycs-auto-update .button-link {
+.bollwerk-wrap .bollwerk-auto-update .button-link {
 	margin-left: 18px;
 	text-decoration: none;
 }
 
-.ycs-wrap .ycs-auto-update .button-link:hover {
+.bollwerk-wrap .bollwerk-auto-update .button-link:hover {
 	text-decoration: underline;
 }

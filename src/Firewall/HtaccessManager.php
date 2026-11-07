@@ -1,17 +1,19 @@
 <?php
 
-namespace YuraCodeSecurity\Firewall;
+namespace Bollwerk\Firewall;
 
-use YuraCodeSecurity\Plugin;
+use Bollwerk\Plugin;
 
 // One class owns the whole .htaccess lifecycle (guard, compare, write,
 // backup, uploads, cleanup); splitting it would scatter one file's concerns.
 // @mago-ignore lint:use-wp-functions, cyclomatic-complexity
 class HtaccessManager {
-	const MARKER_START = '# BEGIN YuraCode Security';
-	const MARKER_END = '# END YuraCode Security';
-	const ERROR_TRANSIENT = 'yuracode-security_htaccess_error';
-	const SERVER_TRANSIENT = 'yuracode-security_htaccess_unsupported';
+	const MARKER_START = '# BEGIN Bollwerk';
+	const MARKER_END = '# END Bollwerk';
+	const LEGACY_MARKER_START = '# BEGIN YuraCode Security';
+	const LEGACY_MARKER_END = '# END YuraCode Security';
+	const ERROR_TRANSIENT = 'bollwerk_htaccess_error';
+	const SERVER_TRANSIENT = 'bollwerk_htaccess_unsupported';
 
 	public static function apply_settings($old = null, $new = null) {
 		// On multisite the root .htaccess is one file shared by the whole
@@ -174,7 +176,7 @@ class HtaccessManager {
 		// names some hosts map (phtml/phtm/pht/phar/phps) and multi-digit
 		// versions. This is a local <FilesMatch>, so it survives PATH_INFO,
 		// letter case, and child .htaccess rewrite rules.
-		$block = "# BEGIN YuraCode Security\n<FilesMatch \"\\.(?i:php[0-9]*|phtml|phtm|pht|phar|phps)$\">\n\tRequire all denied\n</FilesMatch>\n# END YuraCode Security";
+		$block = "# BEGIN Bollwerk\n<FilesMatch \"\\.(?i:php[0-9]*|phtml|phtm|pht|phar|phps)$\">\n\tRequire all denied\n</FilesMatch>\n# END Bollwerk";
 
 		self::write_marked($path, $block);
 	}
@@ -304,9 +306,10 @@ class HtaccessManager {
 	}
 
 	private static function strip_block($content) {
-		$pattern = '/# BEGIN YuraCode Security.*?# END YuraCode Security\s*/s';
+		$legacy = preg_quote(self::LEGACY_MARKER_START, '/') . '.*?' . preg_quote(self::LEGACY_MARKER_END, '/');
+		$pattern = '/(?:# BEGIN Bollwerk.*?# END Bollwerk|' . $legacy . ')\s*/s';
 
-		return preg_replace($pattern, '', $content);
+		return preg_replace($pattern, '', $content) ?? '';
 	}
 
 	/**
@@ -346,7 +349,7 @@ class HtaccessManager {
 			return '';
 		}
 
-		return untrailingslashit($uploads['basedir']) . '/yuracode-security';
+		return untrailingslashit($uploads['basedir']) . '/bollwerk';
 	}
 
 	private static function backup_path($path) {
@@ -372,7 +375,7 @@ class HtaccessManager {
 	// Deterministic per site: HMAC of a fixed string with the site's secret
 	// keys, so it needs no option storage and stays unguessable from outside.
 	private static function backup_token() {
-		return wp_hash('yuracode-security-htaccess-backup');
+		return wp_hash('bollwerk-htaccess-backup');
 	}
 
 	private static function make_backup($path) {
