@@ -4,7 +4,7 @@ Tags: security, firewall, login, spam, malware
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -76,7 +76,7 @@ Bollwerk makes no external requests and collects zero user data. It runs entirel
 
 == Credits ==
 
-The built-in firewall ruleset is the excellent [8G Firewall](https://perishablepress.com/8g-firewall/) by Perishable Press.
+The built-in firewall ruleset is a modified version of the excellent [8G Firewall](https://perishablepress.com/8g-firewall/) by Perishable Press.
 
 == Screenshots ==
 
@@ -85,6 +85,9 @@ The built-in firewall ruleset is the excellent [8G Firewall](https://perishablep
 3. The firewall: malicious traffic is blocked before it reaches your site.
 
 == Changelog ==
+
+= 1.1.1 =
+* Fixed the 8G ruleset blocking paths such as /wp-content/plugins/error-log-monitor/.
 
 = 1.1.0 =
 * Renamed the plugin internals, settings, hooks, and firewall markers to Bollwerk.

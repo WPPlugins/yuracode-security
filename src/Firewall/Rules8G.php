@@ -41,7 +41,7 @@ class Rules8G {
 
 		$out = array();
 		$out[] = '# BEGIN Bollwerk';
-		$out[] = '# 8G Firewall v1.5 (Perishable Press) - managed by Bollwerk';
+		$out[] = '# 8G Firewall v1.5 (Perishable Press) - modified and managed by Bollwerk';
 		$out[] = '';
 
 		foreach ($sections['CORE'] as $line) {
