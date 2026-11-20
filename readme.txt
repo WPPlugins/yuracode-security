@@ -2,9 +2,9 @@
 Contributors: yuracode
 Tags: security, firewall, login, spam, malware
 Requires at least: 6.0
-Tested up to: 7.1
+Tested up to: 7.1.5
 Requires PHP: 8.0
-Stable tag: 1.1.1
+Stable tag: 1.1.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -33,6 +33,8 @@ Think of this as a bouncer at the door of your website. It checks every visitor 
 * **Blocks malicious visitors:** Recognizes known attack patterns and blocks them immediately.
 * **Protects your private files:** Ensures sensitive files (like your site's database settings, backups, log files, and files that reveal your software versions) can't be downloaded by strangers.
 * **Stops malicious uploads:** If an attacker manages to upload a file, this prevents the file from actually running any harmful code on your server.
+
+For sites that need advanced protection, there is [Bollwerk Pro](https://bollwerk.yuraco.de/). It is a separate, paid add-on with two-factor login, a custom login URL, email obfuscation, a restricted API, AI scraper blocking, and file-integrity monitoring. Every protection described on this page works without it.
 
 == Installation ==
 
@@ -70,6 +72,10 @@ Everything goes right back to normal. The firewall's rules are safely removed fr
 * Login protection throttles an IP address after too many failed attempts.
 * The firewall uses the 8G ruleset by Perishable Press, written to `.htaccess` and the uploads folder, to block malicious query strings, request URIs, user agents, and referrers. It also protects `wp-config.php`, denies public access to backup, dump, and log files (`.bak`, `.old`, `.orig`, `.rej`, `.tmp`, `.swp`, `.swo`, `.save`, `.backup`, `.ini`, `.sql`, `.log`) as well as `readme.html` and `license.txt`, and blocks direct access to readme and changelog files, Markdown files (`.md`), translation catalogs (`.po`, `.pot`, `.mo`), and developer metadata (`composer.json`, `package.json`, lock files) inside plugin and theme folders, and PHP execution in `/uploads`.
 
+= Is there a commercial add-on? =
+
+Yes. [Bollwerk Pro](https://bollwerk.yuraco.de/) is sold separately on our site and is not available on wordpress.org. It adds authenticator-app two-factor authentication, a custom login URL, email address obfuscation, REST API restriction, user-enumeration and block-pattern protection, AI scraper blocking, and file-integrity monitoring. It covers threats the free plugin does not target, such as stolen passwords, content scraping, and tampered core files. The free plugin is complete for what it covers and keeps working if you do not buy the add-on.
+
 == Privacy ==
 
 Bollwerk makes no external requests and collects zero user data. It runs entirely on your server. The only files it writes are its own local settings and the firewall rules it manages (with an automatic backup of your original file kept in the uploads folder).
@@ -85,6 +91,11 @@ The built-in firewall ruleset is a modified version of the excellent [8G Firewal
 3. The firewall: malicious traffic is blocked before it reaches your site.
 
 == Changelog ==
+
+= 1.1.2 =
+* Tested with WordPress 7.1.5.
+* New Bollwerk Pro tab on the settings screen, showing the add-on license status and linking to its page.
+* The Save button no longer appears on tabs that have no settings.
 
 = 1.1.1 =
 * Fixed the 8G ruleset blocking paths such as /wp-content/plugins/error-log-monitor/.

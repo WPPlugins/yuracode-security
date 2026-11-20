@@ -129,7 +129,9 @@ class AutoUpdate {
 						</button>
 					<?php endif; ?>
 					<button type="submit" name="bollwerk_auto_update" value="no" class="button-link">
-						<?php echo esc_html($can_enable ? __('No thanks', 'yuracode-security') : __('Dismiss', 'yuracode-security')); ?>
+						<?php echo esc_html(
+							$can_enable ? __('No thanks', 'yuracode-security') : __('Dismiss', 'yuracode-security'),
+						); ?>
 					</button>
 				</p>
 			</form>

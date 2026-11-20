@@ -3,7 +3,7 @@
  * Plugin Name:       Bollwerk
  * Plugin URI:        https://bollwerk.yuraco.de/
  * Description:       Lightweight hardening, brute-force login protection, and an Apache .htaccess firewall (8G ruleset) for WordPress.
- * Version:           1.1.1
+ * Version:           1.1.2
  * Author:            YuraCode
  * Author URI:        https://bollwerk.yuraco.de/
  * License:           GPL-2.0-or-later
@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'BOLLWERK_VERSION', '1.1.1' );
+define( 'BOLLWERK_VERSION', '1.1.2' );
 define( 'BOLLWERK_FILE', __FILE__ );
 define( 'BOLLWERK_DIR', plugin_dir_path( __FILE__ ) );
 define( 'BOLLWERK_URL', plugin_dir_url( __FILE__ ) );

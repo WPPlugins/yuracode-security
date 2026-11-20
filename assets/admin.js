@@ -6,8 +6,6 @@
 	var settingsForm = document.getElementById('bollwerk-settings-form');
 
 	function setActive(target) {
-		var isIntegrity = (target === 'bollwerk_integrity');
-
 		tabs.forEach(function (t) {
 			var active = (t.getAttribute('data-tab') === target);
 			t.classList.toggle('is-active', active);
@@ -18,8 +16,13 @@
 			p.classList.toggle('is-active', p.id === 'panel-' + target);
 		});
 
+		// Schema panels live inside the settings form; extra tabs (the add-on
+		// and any tab the add-on registers) render outside it and have nothing
+		// to save, so the form's submit button is hidden with them.
+		var panel = document.getElementById('panel-' + target);
+
 		if (settingsForm) {
-			settingsForm.style.display = isIntegrity ? 'none' : '';
+			settingsForm.style.display = panel && !settingsForm.contains(panel) ? 'none' : '';
 		}
 	}
 

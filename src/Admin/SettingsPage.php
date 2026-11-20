@@ -23,6 +23,7 @@ class SettingsPage {
 		add_action('admin_notices', array(self::class, 'htaccess_server_notice'));
 		add_action('admin_notices', array(self::class, 'rewrite_block_notice'));
 		add_action('admin_post_' . AutoUpdate::HANDLE, array(AutoUpdate::class, 'handle'));
+		AddOn::init();
 	}
 
 	public static function add_menu() {
@@ -177,16 +178,24 @@ class SettingsPage {
 		}
 
 		$extra_tabs = apply_filters('bollwerk_admin_tabs', array());
+		// Appended after the filter so the add-on tab always sits last, after
+		// any tab the add-on itself registers.
+		$extra_tabs[AddOn::TAB] = AddOn::tab();
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- bollwerk_tab is display-only UI state (sanitized), not form processing.
 		$active_tab = isset($_GET['bollwerk_tab']) ? sanitize_key(wp_unslash($_GET['bollwerk_tab'])) : '';
 
 		// Direct links to a tab (?bollwerk_tab=<id>) only activate known schema
 		// sections or extra tabs; anything else falls back to the first tab.
-		$known_tabs = array_merge(array_keys(self::visible_sections()), array_keys($extra_tabs));
+		$schema_tabs = array_keys(self::visible_sections());
+		$known_tabs = array_merge($schema_tabs, array_keys($extra_tabs));
 
 		if (!in_array($active_tab, $known_tabs, true)) {
 			$active_tab = '';
 		}
+
+		// Extra tabs render outside the settings form and have nothing to
+		// save, so the form's submit button stays out of their panels.
+		$schema_active = '' === $active_tab || in_array($active_tab, $schema_tabs, true);
 		?>
 		<div class="wrap bollwerk-wrap">
 			<div class="bollwerk-header">
@@ -207,7 +216,12 @@ class SettingsPage {
 			<form method="post" action="options.php" id="bollwerk-settings-form">
 				<?php settings_fields(self::OPTION_GROUP); ?>
 				<?php self::render_schema_panels($active_tab); ?>
-				<?php submit_button(); ?>
+				<?php
+
+				if ($schema_active) {
+					submit_button();
+				}
+				?>
 			</form>
 
 			<?php self::render_extra_panels($extra_tabs, $active_tab); ?>
@@ -258,7 +272,8 @@ class SettingsPage {
 		foreach (self::visible_sections() as $id => $section): ?>
 			<div
 				id="panel-<?php echo esc_attr($id); ?>"
-				class="bollwerk-tab-panel<?php echo self::schema_tab_active($id, $active_tab, $first) ? ' is-active' : ''; ?>"
+				class="bollwerk-tab-panel<?php echo
+					self::schema_tab_active($id, $active_tab, $first) ? ' is-active' : ''; ?>"
 				role="tabpanel"
 				aria-labelledby="tab-<?php echo esc_attr($id); ?>"
 			>

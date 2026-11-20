@@ -81,6 +81,22 @@
 	padding: 4px 0 8px;
 }
 
+/* Add-on tab */
+.bollwerk-addon-features {
+	margin: 0 0 18px;
+	padding-left: 18px;
+	list-style: disc;
+	max-width: 680px;
+}
+
+.bollwerk-addon-features li {
+	margin: 6px 0;
+}
+
+.bollwerk-addon-actions {
+	margin: 0;
+}
+
 .bollwerk-field {
 	display: flex;
 	align-items: center;
