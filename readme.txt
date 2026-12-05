@@ -2,9 +2,9 @@
 Contributors: yuracode
 Tags: security, firewall, login, spam, malware
 Requires at least: 6.0
-Tested up to: 7.1.5
+Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.1.2
+Stable tag: 1.1.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -91,6 +91,9 @@ The built-in firewall ruleset is a modified version of the excellent [8G Firewal
 3. The firewall: malicious traffic is blocked before it reaches your site.
 
 == Changelog ==
+
+= 1.1.3 =
+* Tested up to WordPress 7.2
 
 = 1.1.2 =
 * Tested with WordPress 7.1.5.
